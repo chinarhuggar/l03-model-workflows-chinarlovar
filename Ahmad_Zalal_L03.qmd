@@ -1,8 +1,8 @@
 ---
 title: "L03 Model Workflows & Recipes"
 subtitle: "Data Science 2 with R (STAT 301-2)"
-author: "YOUR NAME"
-pagetitle: "L03 YOUR NAME"
+author: "Zalal Ahmad"
+pagetitle: "L03 Zalal Ahmad"
 date: today
 
 format:
@@ -46,7 +46,7 @@ Remember to **make this document your own!** Meaning you should play with the la
 
 To link to your github **repo**sitory, appropriately edit the example link below. Meaning replace `https://your-github-repo-url` with your github repo url. Suggest verifying the link works before submitting.
 
-[https://your-github-repo-url](https://your-github-repo-url)
+[Zalal Ahmad's GitHub Link](https://github.com/stat301-2-2026-winter/l03-model-workflows-chinarlovar)
 
 :::
 
