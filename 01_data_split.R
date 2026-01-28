@@ -2,3 +2,39 @@
 # WHAT DOES SCRIPT DO?
 
 ## load packages ----
+
+library(tidyverse)
+library(tidymodels)
+
+# handle conflicts
+
+tidymodels_conflicts() 
+
+kc_house <- read_csv("data/kc_house_data.csv") |> 
+  janitor::clean_names() |> 
+  mutate(
+    price_log10 = log10(price), 
+    waterfront = factor(waterfront), 
+    view = factor(view, ordered = TRUE), 
+    grade = factor(grade, ordered = TRUE), 
+    condition = factor(condition, ordered = TRUE)
+  )
+
+# splitting the data -- 
+
+set.seed(5677) 
+
+#default valuefor # of strata is 4 per help page
+kc_split <- kc_house |> 
+  initial_split(prop = .8, strata = price_log10)
+
+
+# extract training and testing splits 
+
+kc_train <- training(kc_split)
+kc_test <- testing(kc_split)
+
+# save training and testing splits 
+save(kc_train, file = "data/kc_train.rda")
+save(kc_test, file = "data/kc_test.rda")
+
