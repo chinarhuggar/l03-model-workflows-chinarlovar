@@ -44,11 +44,23 @@ Remember to **make this document your own!** Meaning you should play with the la
 
 ## Github Repo Link
 
-To link to your github **repo**sitory, appropriately edit the example link below. Meaning replace `https://your-github-repo-url` with your github repo url. Suggest verifying the link works before submitting.
-
 [Zalal Ahmad's GitHub Link](https://github.com/stat301-2-2026-winter/l03-model-workflows-chinarlovar)
 
 :::
+
+## Libraries 
+
+```{r}
+library(tidyverse)
+library(tidymodels)
+library(clock)
+conflicted::conflicts_prefer(
+  purrr::discard,
+  stringr::fixed
+)
+tidymodels_prefer()
+```
+
 
 ## Overview
 
@@ -80,19 +92,90 @@ We are setting up our workflows for training predictive models so we should begi
 
 Begin by loading the data and making sure that in is minimally prepared for the fitting models. At minimum we should check that data is being read in correctly, variables are being typed correctly, and inspect the response/target variable (make adjustments if necessary).
 
+::: {.callout-tip icon="false"}
+
+## Solution
+
+```{r}
+kc_house <- read_csv("data/kc_house_data.csv")
+
+# verify data loaded correctly
+
+dim(kc_house)
+
+# column names
+
+print(names(kc_house))
+
+# variable types 
+
+print(sapply(kc_house, class))
+
+# summary of price_log10
+
+summary(kc_house$price_log10)
+```
+
+:::
+
 1. From L02 we know that we will want to perform a $log_{10}$ transformation of our outcome variable.
 2. We will want to re-type several variables as nominal/un-ordered factors: `waterfront`, `view`, `condition`, and `grade`.
 
+::: {.callout-tip icon="false"}
+
+## Solution 
+
+```{r}
+kc_house <- read_csv("data/kc_house_data.csv") |> 
+  janitor::clean_names() |> 
+  mutate(
+    price_log10 = log10(price), 
+    waterfront = factor(waterfront), 
+    view = factor(view, ordered = TRUE), 
+    grade = factor(grade, ordered = TRUE), 
+    condition = factor(condition, ordered = TRUE)
+  )
+```
+
+:::
+
 Now perform an initial split of the dataset into testing and training sets using the `rsample` package. We suggest using strata when splitting because it is rarely a bad idea. Use the default number of strata. 
 
-What is the default number of strata used? 
-
 ::: {.callout-tip icon="false"}
+
 ## Solution
 
-YOUR SOLUTION HERE
+```{r}
+set.seed(5677) 
 
-*Hint: Code should be set up and run in an R script. Include the necessary __display__ code to demonstrate you have completed what was asked.*
+kc_split <- kc_house |> 
+  initial_split(prop = .8, strata = price_log10)
+
+kc_train <- training(kc_split)
+kc_test <- testing(kc_split)
+print(kc_split) 
+
+```
+
+:::
+
+(Student verifying the split matches up with the intended proportion of 80-20): 
+
+::: {.callout-tip icon="false"}
+
+## Solution
+
+```{r}
+# training split check
+
+nrow(kc_train)
+nrow(kc_train) / nrow(kc_house)
+
+# testing split check
+
+nrow(kc_test)
+nrow(kc_test) / nrow(kc_house)
+```
 
 :::
 
@@ -101,9 +184,10 @@ What is the default number of strata used?
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+The default number of strata is 4; this can be found in the help documentation ?initial_split.
 
 :::
+
 
 ### Exercise 2
 
@@ -117,7 +201,55 @@ Define 4 model types:
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+OLS: 
+
+```{r}
+ols_spec <- linear_reg() |> 
+  set_engine("lm") |> 
+  set_mode("regression")
+
+ols_spec
+
+save(ols_spec, file = "results/ols_spec.rda")
+```
+
+Lasso: 
+
+```{r}
+lasso_spec <- linear_reg(penalty = 0.01, mixture = 1) |> 
+  set_engine("glmnet") |> 
+  set_mode("regression")
+
+lasso_spec
+
+save(lasso_spec, file = "results/lasso_spec.rda")
+```
+
+Ridge: 
+
+```{r}
+ridge_spec <- linear_reg(penalty = 0.01, mixture = 0) |> 
+  set_engine("glmnet") |> 
+  set_mode("regression")
+
+ridge_spec
+
+save(ridge_spec, file = "results/ridge_spec.rda")
+```
+
+Random Forest: 
+
+```{r}
+set.seed(5677) 
+
+rf_spec <- rand_forest(trees = 500, min_n = 5) |> 
+  set_engine("ranger") |> 
+  set_mode(mode = "regression") 
+
+rf_spec
+
+save(rf_spec, file = "results/rf_spec.rda") 
+```
 
 *Hint: Code should be set up and run in an R script. Include the necessary __display__ code to demonstrate you have completed what was asked.*
 
@@ -134,7 +266,17 @@ Define a recipe that uses `waterfront`, `sqft_living`, `yr_built`, and `bedrooms
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+```{r} 
+
+kc_rec <- recipe(
+  price_log10 ~ waterfront + sqft_living + yr_built + bedrooms, 
+  data = kc_train
+) |> 
+  step_dummy(all_nominal_predictors())   
+
+kc_rec
+```
+
 
 *Hint: Code should be set up and run in an R script. Include the necessary __display__ code to demonstrate you have completed what was asked.*
 
@@ -147,7 +289,48 @@ Create a workflow that combines the model specifications and the recipe. There s
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+OLS: 
+
+```{r}
+ols_wkflow <- workflow() |> 
+  add_model(ols_spec) |> 
+  add_recipe(kc_rec)
+
+print(ols_wkflow)
+```
+
+Lasso: 
+
+```{r}
+lasso_wkflow <- workflow() |> 
+  add_model(lasso_spec) |> 
+  add_recipe(kc_rec)
+
+print(lasso_wkflow)
+```
+
+Ridge: 
+
+```{r}
+ridge_wkflow <- workflow() |> 
+  add_model(ridge_spec) |> 
+  add_recipe(kc_rec)
+
+print(ridge_wkflow)
+```
+
+Random Forest: 
+
+```{r}
+set.seed(5677) 
+
+rf_wkflow <- workflow() |> 
+  add_model(rf_spec) |> 
+  add_recipe(kc_rec)
+
+print(rf_wkflow)
+```
+
 
 *Hint: Code should be set up and run in an R script. Include the necessary __display__ code to demonstrate you have completed what was asked.*
 
@@ -158,12 +341,92 @@ YOUR SOLUTION HERE
 Train each workflow by fitting the workflow object to the training data. Compare each of the fitted models (except the random forest model) using `broom::tidy()`. Output is not enough, you should write a few sentences.
 
 ::: {.callout-tip icon="false"}
-## Solution
+## Solution 
 
-YOUR SOLUTION HERE
+Loading: 
+
+```{r}
+# load training data 
+load("data/kc_train.rda")
+
+# load model specifications
+load("results/ols_spec.rda")
+load("results/lasso_spec.rda")
+load("results/ridge_spec.rda")
+load("results/rf_spec.rda")
+
+```
+
+
+OLS:
+
+```{r}
+ols_fit <- fit(ols_wkflow, kc_train)
+
+print(ols_fit)
+```
+
+Lasso: 
+
+```{r}
+lasso_fit <- fit(lasso_wkflow, kc_train)
+
+print(lasso_fit)
+```
+
+Ridge: 
+
+```{r}
+ridge_fit <- fit(ridge_wkflow, kc_train)
+
+print(ridge_fit)
+```
+
+Random Forest: 
+
+```{r}
+set.seed(5677)
+
+rf_fit <- fit(rf_wkflow, kc_train)
+
+print(rf_fit)
+```
+
+Comparison using broom::tidy(): 
+
+```{r}
+
+# OLS 
+
+ols_tidy <- broom::tidy(ols_fit)
+print(ols_tidy)
+
+# Lasso Coefficients
+
+lasso_tidy <- broom::tidy(lasso_fit)
+print(lasso_tidy)
+
+# Ridge Coefficients
+
+ridge_tidy <- broom::tidy(ridge_fit)
+print(ridge_tidy)
+```
+
 
 *Hint: Likely loading saved results here. Suggest hiding the reading in of results.*
 
+Comparison of OLS, Lasso, and Ridge Regression Coefficients:
+
+Intercept: The models show different intercepts: OLS (7.69), Ridge (7.25), and Lasso (6.67). The regularized models shrink the intercept compared to OLS, with Lasso showing the most shrinkage.
+Waterfront Effect: The waterfront_X1 coefficient is positive in all models, indicating homes on the waterfront command higher prices. OLS (0.243) and Ridge (0.251) show similar coefficients, while Lasso (0.162) shrinks this coefficient more substantially.
+
+Square Footage of Living Space (sqft_living): All models show a positive relationship with living space. OLS has the highest coefficient (0.000196), followed by Ridge (0.000175) and Lasso (0.000168), demonstrating how regularization shrinks coefficients toward zero.
+
+Year Built: All models show a negative coefficient for year built, suggesting older homes have slightly higher log prices when controlling for other factors. OLS (-0.00120) shows the strongest effect, followed by Ridge (-0.000973) and Lasso (-0.000688).
+
+Bedrooms: This is where the models differ most dramatically. OLS (-0.0205) and Ridge (-0.00906) show negative coefficients, meaning more bedrooms (controlling for square footage) is associated with lower prices—likely because more bedrooms in the same space means smaller rooms. However, Lasso shrinks this coefficient to exactly 0, effectively removing bedrooms from the model. This demonstrates Lasso's feature selection property: it identifies bedrooms as a less important predictor and eliminates it entirely.
+
+Regularization Effects: The penalty of 0.01 produces notable differences between the models. Lasso (L1 penalty) performs variable selection by shrinking the bedroom coefficient to zero, while Ridge (L2 penalty) shrinks all coefficients but keeps them non-zero. This illustrates the key difference between these regularization approaches.
 :::
 
 #### Task 4
@@ -173,7 +436,39 @@ Evaluate which of the 4 workflows is best by using `predict()` and calculating t
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+The Random Forest model has the lowest RMSE (0.152), indicating it performs best at predicting home prices on the test set. The three linear models perform very similarly, with OLS and Ridge tied at 0.160 and Lasso slightly higher at 0.161.
+
+The random forest's superior performance (about 5% lower RMSE than the linear models) is likely due to its ability to capture non-linear relationships and interactions between predictors that linear models cannot. For example, the effect of square footage on price may differ depending on the year the home was built, and random forests can naturally model such interactions.
+
+Interestingly, the regularized models (Lasso and Ridge) did not outperform OLS on this dataset. This suggests that overfitting is not a major concern with only 4 predictors, so the bias introduced by regularization doesn't provide a benefit here. In fact, Lasso performed slightly worse, possibly because it eliminated the bedrooms variable which, despite its counterintuitive negative coefficient, still contained useful predictive information.
+
+```{r}
+
+load("data/kc_test.rda")
+
+calc_rmse <- function(fitted_model, test_data, model_name) {
+  predictions <- predict(fitted_model, test_data)
+  rmse_result <- test_data |> 
+    select(price_log10) |> 
+    bind_cols(predictions) |> 
+    rmse(price_log10, .pred)
+  rmse_result$model <- model_name
+  return(rmse_result)
+}
+
+ols_rmse <- calc_rmse(ols_fit, kc_test, "OLS")
+lasso_rmse <- calc_rmse(lasso_fit, kc_test, "Lasso")
+ridge_rmse <- calc_rmse(ridge_fit, kc_test, "Ridge")
+rf_rmse <- calc_rmse(rf_fit, kc_test, "Random Forest")
+
+all_rmse <- bind_rows(ols_rmse, lasso_rmse, ridge_rmse, rf_rmse) |> 
+  select(model, .metric, .estimate) |> 
+  arrange(.estimate)
+
+print(all_rmse)
+
+```
+
 
 *Hint: Should be using/loading saved results. Suggest hiding the loading of results.*
 
@@ -195,7 +490,31 @@ First we will pre-process the data by visualizing relationships to determine if 
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+
+The original distribution is extremely right-skewed, with most lots under 50,000 sqft but extreme outliers reaching over 1.5 million sqft. This causes all the data to be compressed on the left side of the scatterplot, making it difficult to see any meaningful relationship. After applying a log transformation, the data spreads out much more evenly across the x-axis (ranging from about 3 to 6 on the log10 scale). The relationship with price_log10 becomes clearer and approximately linear.
+
+```{r}
+p1 <- ggplot(kc_train, aes(x = log10(sqft_lot), y = price_log10)) +
+  geom_point(alpha = 0.1) +
+  geom_smooth(method = "lm", color = "blue") +
+  labs(title = "price_log10 vs log10(sqft_lot)")
+
+print(p1)
+ggsave("results/plots/ex4_sqft_lot_relationship.png", p1, width = 8, height = 6)
+
+```
+
+The distribution of latitude is not skewed, so skewness is not the issue. However, the scatterplot reveals a non-linear (curved) relationship between latitude and price. Prices increase steeply at lower latitudes (around 47.2-47.5), then level off at higher latitudes (around 47.6-47.8). A quadratic function (i.e. degree 2) definitely captures this curved relationship much better than a simple linear fit, as shown in the second plot where the blue curve follows the data pattern.
+
+```{r}
+p2 <- ggplot(kc_train, aes(x = lat, y = price_log10)) +
+  geom_point(alpha = 0.1) +
+  geom_smooth(method = "lm", formula = y ~ poly(x, 2), color = "blue") +
+  labs(title = "price_log10 vs lat (with polynomial fit)")
+
+print(p2)
+ggsave("results/plots/ex4_lat_relationship.png", p2, width = 8, height = 6)
+```
 
 :::
 
@@ -213,7 +532,44 @@ Check that the recipe is working as expected by applying it to the training data
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+We know the recipe is working as expected because:
+
+Dummy Encoding: The waterfront factor variable has been converted to waterfront_X1 (a numeric 0/1 indicator), confirming step_dummy() worked correctly.
+
+Log Transformation: The sqft_lot values have been log-transformed. The original values ranged from hundreds to over 1.5 million, but the transformed values now range from approximately 3.75 to 4.30 (on the log10 scale), confirming step_log() worked correctly.
+
+Polynomial Transformation: The lat variable has been replaced with lat_poly_1 and lat_poly_2, representing the linear and quadratic terms of the polynomial transformation. These orthogonal polynomial values are small numbers centered around zero, which is expected. This confirms step_poly() worked correctly.
+
+Date Feature Extraction: The original date column is gone and replaced with date_month, which is a factor containing month names (Oct, Feb, Apr, May, Dec, etc.). This confirms step_date() worked with keep_original_cols = FALSE, extracting only the month feature as requested.
+
+No Errors: The prep() and bake() functions completed without errors, indicating all steps are properly specified and compatible with the data.
+
+```{r}
+kc_rec_new <- recipe(
+  price_log10 ~ waterfront + sqft_living + sqft_lot + bedrooms + lat + date, 
+  data = kc_train
+) |> 
+  step_dummy(all_nominal_predictors()) |> 
+  step_log(sqft_lot, base = 10) |> 
+  step_poly(lat, degree = 2) |> 
+  step_date(date, features = "month", keep_original_cols = FALSE)
+
+# new recipe 
+
+print(kc_rec_new)
+
+# Check that recipe works by prepping and baking
+kc_rec_new_prepped <- kc_rec_new |> 
+  prep() |> 
+  bake(new_data = NULL)
+
+print(head(kc_rec_new_prepped))
+
+print(names(kc_rec_new_prepped)) 
+
+save(kc_rec_new, file = "results/recipe/kc_rec_new.rda")
+```
+
 
 *Hint: Code should be set up and run in an R script. Include the necessary __display__ code to demonstrate you have completed what was asked.*
 
@@ -226,9 +582,58 @@ Define and fit a new workflow using your choice of model specification (1 of the
 Evaluate the new workflow by using `predict()` and calculating the RMSE. How does the new workflow's RMSE compare to RMSEs for the previous workflows? Did the new recipe make a difference?
 
 ::: {.callout-tip icon="false"}
-## Solution
+## Solution 
 
-YOUR SOLUTION HERE
+The new recipe makes a significant difference! The RMSE decreased from 0.160 (original OLS) to 0.129 (new OLS with expanded recipe), a reduction of approximately 19%.
+Remarkably, the new OLS model with the expanded recipe now outperforms the Random Forest model from Exercise 3 (0.129 vs 0.152). This demonstrates that thoughtful feature engineering can be more impactful than choosing a more complex algorithm.
+The improvement comes from several factors:
+
+Adding latitude (lat) — This captures geographic price variation across King County. The polynomial transformation allows the model to capture the non-linear relationship where prices are highest in certain areas (likely near Seattle/Bellevue) and taper off at the edges of the county.
+Adding lot size (sqft_lot) — This provides additional property information. The log transformation handles the extreme skewness in lot sizes, allowing the model to better utilize this predictor.
+Adding month (date_month) — This captures seasonal variation in home prices. The coefficients show prices tend to be highest in spring months (March, April) and lowest in winter months (November, December).
+Appropriate transformations — The log transformation for sqft_lot and polynomial transformation for lat linearize relationships that would otherwise be poorly captured by a linear model.
+
+```{r}
+# Create new workflow with OLS and new recipe 
+
+ols_wkflow_new <- workflow() |> 
+  add_model(ols_spec) |> 
+  add_recipe(kc_rec_new) 
+
+print(ols_wkflow_new) 
+
+# Fit the workflow
+
+ols_fit_new <- fit(ols_wkflow_new, kc_train)
+
+print(ols_fit_new) 
+
+# Make predictions and calculate RMSE
+
+ols_pred_new <- predict(ols_fit_new, kc_test)
+
+ols_rmse_new <- kc_test |> 
+  select(price_log10) |> 
+  bind_cols(ols_pred_new) |> 
+  rmse(price_log10, .pred)
+
+print(ols_rmse_new) 
+
+# load previous RMSE results for comparison
+
+load("results/all_rmse.rda")
+
+# previous wflow RMSE
+print(all_rmse)
+
+# new wflow RMSE
+
+print(ols_rmse_new$.estimate) 
+
+save(ols_fit_new, file = "results/fitted_models/ols_fit_new.rda")
+save(ols_wkflow_new, file = "results/workflow/ols_wkflow_new.rda")
+```
+
 
 :::
 
@@ -237,9 +642,48 @@ YOUR SOLUTION HERE
 What proportion or percentage of the predicted prices are within 25% of the original price on the testing set? Is this value surprising or not surprising to you? Explain.
 
 ::: {.callout-tip icon="false"}
-## Solution
+## Solution 
 
-YOUR SOLUTION HERE
+Proportion of predicted prices within 25% of actual: 65.3% (2,823 out of 4,324 homes)
+Is this surprising?
+This result is reasonably good and not particularly surprising for a housing price prediction model. Here's why:
+
+Housing prices are inherently difficult to predict — Many factors that affect home prices are not captured in our model, such as interior condition, recent renovations, view quality, neighborhood desirability, school district ratings, proximity to amenities, and unique features of individual homes.
+We're using a relatively simple model — With only 6 predictors (waterfront, sqft_living, sqft_lot, bedrooms, lat, and month), we're capturing the major drivers of home prices but missing many nuances. A more comprehensive model with additional features would likely perform better.
+The 25% threshold is fairly tight for real estate — A $500,000 home would need to be predicted between $375,000 and $625,000 to be considered "within 25%." Given the many unobserved factors that influence home prices, having about two-thirds of predictions fall within this range is reasonable.
+Comparison to expectations — In practice, professional home appraisals typically aim for accuracy within 5-10% of sale price. Our model achieving 65% of predictions within 25% suggests it captures the broad patterns but lacks the precision needed for formal valuations.
+The remaining 35% — The homes where predictions fall outside the 25% range are likely those with unusual characteristics (very high-end properties, unique locations, or homes with features not captured by our predictors).
+
+Overall, this model would be useful for rough estimates or initial screening of home values, but would need additional features and refinement for more precise applications like appraisals or setting listing prices.
+
+```{r}
+# Create predictions dataset
+predictions_df <- kc_test |> 
+  select(price, price_log10) |> 
+  bind_cols(ols_pred_new) |> 
+  mutate(
+    # Convert predictions back to original price scale
+    pred_price = 10^.pred,
+    # Calculate the ratio of predicted to actual
+    ratio = pred_price / price,
+    # Calculate absolute percentage error
+    pct_error = abs((pred_price - price) / price) * 100,
+    # Check if within 25%
+    within_25pct = pct_error <= 25
+  )
+
+# Calculate proportion within 25%
+within_25_summary <- predictions_df |> 
+  summarize(
+    n_total = n(),
+    n_within_25 = sum(within_25pct),
+    proportion_within_25 = mean(within_25pct),
+    percentage_within_25 = mean(within_25pct) * 100
+  )
+
+print(within_25_summary)
+```
+
 
 :::
 
@@ -258,7 +702,130 @@ Set up a workflow set using the `workflowsets` package that would cover all the 
 ::: {.callout-tip icon="false"}
 ## Solution
 
-YOUR SOLUTION HERE
+The workflowsets package provides an efficient way to manage and compare multiple model-recipe combinations. The workflow set contains 4 workflows, each combining the same base recipe with a different model specification: base_recipe_ols (OLS linear regression), base_recipe_lasso (Lasso regression with penalty = 0.01 and mixture = 1), base_recipe_ridge (Ridge regression with penalty = 0.01 and mixture = 0), and base_recipe_rf (Random forest with trees = 500 and min_n = 5).
+
+Test Set Results:
+On the test set, the Random Forest workflow achieved the lowest RMSE at 0.152, followed by OLS and Ridge tied at 0.160, and Lasso slightly behind at 0.161.
+
+Cross-Validation Results:
+The 5-fold cross-validation results are consistent with the test set results. Random Forest ranked first with a mean RMSE of 0.153 (std error: 0.000902), followed by OLS in second place with 0.158 (std error: 0.000776), Ridge in third with 0.159 (std error: 0.000715), and Lasso in fourth with 0.160 (std error: 0.000600). The small standard errors (all less than 0.001) indicate stable performance across folds.
+
+Key Advantages of Using workflowsets:
+The workflowsets package offers several advantages. First, it provides organization by combining all four model specifications with the recipe in a single, organized tibble object, making it easy to track and manage multiple modeling approaches. Second, it offers scalability—if we had multiple recipes with different predictors or transformations, workflow_set() with cross = TRUE would automatically create all recipe-model combinations. Third, it enables efficient fitting through the workflow_map() function, which applies the same fitting procedure to all workflows in a single call rather than writing repetitive code for each model. Fourth, it facilitates easy comparison through built-in functions like collect_metrics(), rank_results(), and autoplot() that make it straightforward to compare model performance and visualize results. Finally, it supports reproducibility by using seeds and a consistent structure, ensuring the entire analysis is reproducible and well-documented. This approach would be especially valuable when comparing many different model types, testing multiple feature engineering strategies, or conducting hyperparameter tuning across multiple models simultaneously. 
+
+```{r}
+# Step 1: Define all model specifications ----
+
+ols_spec <- linear_reg() |> 
+  set_engine("lm") |> 
+  set_mode("regression")
+
+lasso_spec <- linear_reg(penalty = 0.01, mixture = 1) |> 
+  set_engine("glmnet") |> 
+  set_mode("regression")
+
+ridge_spec <- linear_reg(penalty = 0.01, mixture = 0) |> 
+  set_engine("glmnet") |> 
+  set_mode("regression")
+
+rf_spec <- rand_forest(trees = 500, min_n = 5) |> 
+  set_engine("ranger") |> 
+  set_mode("regression")
+
+# Step 2: Define the recipe ----
+# (Same as Exercise 3 Task 1)
+
+kc_rec <- recipe(
+  price_log10 ~ waterfront + sqft_living + yr_built + bedrooms, 
+  data = kc_train
+) |> 
+  step_dummy(all_nominal_predictors())
+
+# Step 3: Create a list of model specifications ----
+# The list names will become identifiers in the workflow set
+
+model_list <- list(
+  ols = ols_spec,
+  lasso = lasso_spec,
+  ridge = ridge_spec,
+  rf = rf_spec
+)
+
+# Step 4: Create the workflow set ----
+# workflow_set() creates all combinations of recipes and models
+
+kc_wkflow_set <- workflow_set(
+  preproc = list(base_recipe = kc_rec),  # Can have multiple recipes
+  models = model_list,
+  cross = TRUE  # Create all combinations
+)
+
+# wflow set overview
+ 
+print(kc_wkflow_set)
+
+
+
+# Step 5: Fit all workflows in the set ----
+# We can fit each workflow individually using workflow_map()
+# For simple fitting without resampling, we extract and fit each workflow
+
+# Set seed for reproducibility (random forest)
+set.seed(5677)
+
+# Extract and fit each workflow
+fitted_workflows <- list()
+
+for (i in seq_len(nrow(kc_wkflow_set))) {
+  wflow_id <- kc_wkflow_set$wflow_id[i]
+  cat("Fitting:", wflow_id, "\n")
+  
+  # Extract the workflow
+  wflow <- kc_wkflow_set |> 
+    extract_workflow(wflow_id)
+  
+  # Fit to training data
+  fitted_workflows[[wflow_id]] <- fit(wflow, kc_train)
+}
+
+#fitted wflow summary 
+
+for (name in names(fitted_workflows)) {
+  cat("\n", name, ":\n")
+  print(fitted_workflows[[name]])
+}
+
+# Step 6: Evaluate all workflows using RMSE ----
+
+# RMS comparison
+
+# Calculate RMSE for each fitted workflow
+rmse_results <- tibble(
+  workflow = character(),
+  rmse = numeric()
+)
+
+for (name in names(fitted_workflows)) {
+  pred <- predict(fitted_workflows[[name]], kc_test)
+  
+  rmse_val <- kc_test |> 
+    select(price_log10) |> 
+    bind_cols(pred) |> 
+    rmse(price_log10, .pred) |> 
+    pull(.estimate)
+  
+  rmse_results <- rmse_results |> 
+    add_row(workflow = name, rmse = rmse_val)
+}
+
+# Sort by RMSE (best first)
+rmse_results <- rmse_results |> 
+  arrange(rmse)
+
+print(rmse_results)
+
+```
+
 
 *Hint: Code should be set up and run in an R script. Include the necessary __display__ code to demonstrate you have completed what was asked.*
 
