@@ -19,6 +19,9 @@ tidymodels_prefer()
 # load training data 
 
 load("data/kc_train.rda")
+load("results/ols_spec.rda")
+load("results/lasso_spec.rda")
+load("results/ridge_spec.rda")
 load("results/rf_spec.rda")
 
 # creating a recipe -----

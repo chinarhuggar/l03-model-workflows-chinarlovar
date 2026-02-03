@@ -58,18 +58,5 @@ nrow(kc_train) / nrow(kc_house)
 nrow(kc_test)
 nrow(kc_test) / nrow(kc_house)
 
-########################
-
-# NOTE: This script uses random processes (data splitting with initial_split)
-
-# Verify data loaded correctly
-cat("\n========== DATA VERIFICATION ==========\n")
-
-cat("\n--- Summary of Response Variable (price_log10) ---\n")
-summary(kc_house$price_log10)
-
-cat("\n--- Summary of Original Price ---\n")
-summary(kc_house$price)
-
 
 

@@ -2409,31 +2409,6 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>When completing your lab write-up
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Students must work in an R project connected to a GitHub repository for each lab. The repository should be well organized and it should have all relevant files. Within the project/repo there should be</p>
-<ul>
-<li>an appropriately named qmd file and</li>
-<li>the associated rendered html file (see canvas for naming convention);</li>
-<li>there should be multiple R scripts (appropriately named and ordered) completing the work in the labs;</li>
-<li>students should create/update README files in GitHub accordingly;</li>
-</ul>
-<p>Data processing and model fitting, especially model fitting, can take significant computational time. Re-running time consuming processes when rendering a document is extremely inefficient and must be avoided.</p>
-<p>This means students should practice writing these processes in scripts, saving results, and then loading them correctly when needed in their lab write-ups. It sometimes will be necessary to display code (show it, but don’t run it) or even hide some code chunks when providing answers in the lab write-up.</p>
-<p>Remember to <strong>make this document your own!</strong> Meaning you should play with the layout and think about removing unnecessary sections or items (like this callout box block). Conversely you may end up adding sections or items. Make sure all of your solutions are clearly identified and communicated.</p>
-</div>
-</div>
-</div>
 <div class="callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2450,9 +2425,9 @@ window.Quarto = {
 <section id="libraries" class="level2">
 <h2 class="anchored" data-anchor-id="libraries">Libraries</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidymodels)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(clock)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(workflowsets)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidymodels)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>conflicted<span class="sc">::</span><span class="fu">conflicts_prefer</span>(</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  purrr<span class="sc">::</span>discard,</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  stringr<span class="sc">::</span>fixed</span>
@@ -2464,140 +2439,14 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>The goal of this lab is to introduce the process of setting up a model workflow and adding a recipe.</p>
 <p>This lab accompanies <a href="https://www.tmwr.org/workflows.html">7. A model workflow</a> and <a href="https://www.tmwr.org/recipes.html">8. Feature Engineering with recipes</a> from <a href="https://www.tmwr.org/">Tidy Modeling with R</a>.</p>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Setting a Seed
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Now that we are performing steps that involve randomness (for example data splitting and fitting random forest models) it is best practice to set a seed for the pseudo random algorithms.</p>
-<p><strong>Why?</strong> Because it ensures our random steps are reproducible which has all kinds of practical benefits. Kind of mind blowing to replicate things that are supposed to be random!</p>
-<p>Students should set the seed directly before any random process and make a comment/note at the top of any R script that alerts potential users that a random process is being used.</p>
-</div>
-</div>
-</div>
 </section>
 <section id="exercises" class="level2">
 <h2 class="anchored" data-anchor-id="exercises">Exercises</h2>
 <p>We will be modifying and extending the work completed in L02. The work included specifying and fitting several models to predict home prices using the KC housing dataset (<code>data\kc_house_data.csv</code>). The dataset contains 21,613 house sale prices (<code>price</code>) and other information for homes sold between May 2014 and May 2015 in King County, WA.</p>
-<p>Code from L02 will likely be useful for reference and/or for building upon.</p>
 <section id="exercise-1" class="level3">
 <h3 class="anchored" data-anchor-id="exercise-1">Exercise 1</h3>
 <p>We are setting up our workflows for training predictive models so we should begin by setting up our training and testing sets.</p>
 <p>Begin by loading the data and making sure that in is minimally prepared for the fitting models. At minimum we should check that data is being read in correctly, variables are being typed correctly, and inspect the response/target variable (make adjustments if necessary).</p>
-<div class="callout callout-style-default callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Solution
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>kc_house <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/kc_house_data.csv&quot;</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># verify data loaded correctly</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(kc_house)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 21613    21</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># column names</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">names</span>(kc_house))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code> [1] &quot;id&quot;            &quot;date&quot;          &quot;price&quot;         &quot;bedrooms&quot;     
- [5] &quot;bathrooms&quot;     &quot;sqft_living&quot;   &quot;sqft_lot&quot;      &quot;floors&quot;       
- [9] &quot;waterfront&quot;    &quot;view&quot;          &quot;condition&quot;     &quot;grade&quot;        
-[13] &quot;sqft_above&quot;    &quot;sqft_basement&quot; &quot;yr_built&quot;      &quot;yr_renovated&quot; 
-[17] &quot;zipcode&quot;       &quot;lat&quot;           &quot;long&quot;          &quot;sqft_living15&quot;
-[21] &quot;sqft_lot15&quot;   </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># variable types </span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">sapply</span>(kc_house, class))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>$id
-[1] &quot;character&quot;
-
-$date
-[1] &quot;POSIXct&quot; &quot;POSIXt&quot; 
-
-$price
-[1] &quot;numeric&quot;
-
-$bedrooms
-[1] &quot;numeric&quot;
-
-$bathrooms
-[1] &quot;numeric&quot;
-
-$sqft_living
-[1] &quot;numeric&quot;
-
-$sqft_lot
-[1] &quot;numeric&quot;
-
-$floors
-[1] &quot;numeric&quot;
-
-$waterfront
-[1] &quot;numeric&quot;
-
-$view
-[1] &quot;numeric&quot;
-
-$condition
-[1] &quot;numeric&quot;
-
-$grade
-[1] &quot;numeric&quot;
-
-$sqft_above
-[1] &quot;numeric&quot;
-
-$sqft_basement
-[1] &quot;numeric&quot;
-
-$yr_built
-[1] &quot;numeric&quot;
-
-$yr_renovated
-[1] &quot;numeric&quot;
-
-$zipcode
-[1] &quot;numeric&quot;
-
-$lat
-[1] &quot;numeric&quot;
-
-$long
-[1] &quot;numeric&quot;
-
-$sqft_living15
-[1] &quot;numeric&quot;
-
-$sqft_lot15
-[1] &quot;numeric&quot;</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># summary of price_log10</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(kc_house<span class="sc">$</span>price_log10)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Length  Class   Mode 
-     0   NULL   NULL </code></pre>
-</div>
-</div>
-</div>
-</div>
 <ol type="1">
 <li>From L02 we know that we will want to perform a <span class="math inline">\(log_{10}\)</span> transformation of our outcome variable.</li>
 <li>We will want to re-type several variables as nominal/un-ordered factors: <code>waterfront</code>, <code>view</code>, <code>condition</code>, and <code>grade</code>.</li>
@@ -2612,16 +2461,33 @@ $sqft_lot15
 </div>
 </div>
 <div class="callout-body-container callout-body">
+<p>The data preparation was completed in <code>01_data_split.R</code>. Here is the display code:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>kc_house <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/kc_house_data.csv&quot;</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">price_log10 =</span> <span class="fu">log10</span>(price), </span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">waterfront =</span> <span class="fu">factor</span>(waterfront), </span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">view =</span> <span class="fu">factor</span>(view, <span class="at">ordered =</span> <span class="cn">TRUE</span>), </span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">grade =</span> <span class="fu">factor</span>(grade, <span class="at">ordered =</span> <span class="cn">TRUE</span>), </span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">condition =</span> <span class="fu">factor</span>(condition, <span class="at">ordered =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>kc_house <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/kc_house_data.csv&quot;</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">price_log10 =</span> <span class="fu">log10</span>(price), </span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">waterfront =</span> <span class="fu">factor</span>(waterfront), </span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">view =</span> <span class="fu">factor</span>(view, <span class="at">ordered =</span> <span class="cn">TRUE</span>), </span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">grade =</span> <span class="fu">factor</span>(grade, <span class="at">ordered =</span> <span class="cn">TRUE</span>), </span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">condition =</span> <span class="fu">factor</span>(condition, <span class="at">ordered =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Loading the saved training and testing data:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify data dimensions</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Training set:&quot;</span>, <span class="fu">nrow</span>(kc_train), <span class="st">&quot;rows</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Training set: 17289 rows</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Testing set:&quot;</span>, <span class="fu">nrow</span>(kc_test), <span class="st">&quot;rows</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Testing set: 4324 rows</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Training proportion:&quot;</span>, <span class="fu">round</span>(<span class="fu">nrow</span>(kc_train) <span class="sc">/</span> (<span class="fu">nrow</span>(kc_train) <span class="sc">+</span> <span class="fu">nrow</span>(kc_test)), <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Training proportion: 0.8</code></pre>
+</div>
 </div>
 </div>
 </div>
@@ -2636,54 +2502,18 @@ $sqft_lot15
 </div>
 </div>
 <div class="callout-body-container callout-body">
+<p>The data splitting was performed in <code>01_data_split.R</code>. Here is the display code:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">5677</span>) </span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>kc_split <span class="ot">&lt;-</span> kc_house <span class="sc">|&gt;</span> </span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">initial_split</span>(<span class="at">prop =</span> .<span class="dv">8</span>, <span class="at">strata =</span> price_log10)</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>kc_train <span class="ot">&lt;-</span> <span class="fu">training</span>(kc_split)</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>kc_test <span class="ot">&lt;-</span> <span class="fu">testing</span>(kc_split)</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(kc_split) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>&lt;Training/Testing/Total&gt;
-&lt;17289/4324/21613&gt;</code></pre>
-</div>
-</div>
-</div>
-</div>
-<p>(Student verifying the split matches up with the intended proportion of 80-20):</p>
-<div class="callout callout-style-default callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon no-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Solution
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># training split check</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(kc_train)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 17289</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(kc_train) <span class="sc">/</span> <span class="fu">nrow</span>(kc_house)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.7999352</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># testing split check</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(kc_test)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 4324</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(kc_test) <span class="sc">/</span> <span class="fu">nrow</span>(kc_house)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.2000648</code></pre>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">5677</span>) </span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>kc_split <span class="ot">&lt;-</span> kc_house <span class="sc">|&gt;</span> </span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">initial_split</span>(<span class="at">prop =</span> .<span class="dv">8</span>, <span class="at">strata =</span> price_log10)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>kc_train <span class="ot">&lt;-</span> <span class="fu">training</span>(kc_split)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>kc_test <span class="ot">&lt;-</span> <span class="fu">testing</span>(kc_split)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(kc_train, <span class="at">file =</span> <span class="st">&quot;data/kc_train.rda&quot;</span>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(kc_test, <span class="at">file =</span> <span class="st">&quot;data/kc_test.rda&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -2721,27 +2551,37 @@ $sqft_lot15
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>OLS:</p>
+<p>The model specifications were created in <code>02_model.R</code>. Here is the display code:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>ols_spec <span class="ot">&lt;-</span> <span class="fu">linear_reg</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">&quot;lm&quot;</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_mode</span>(<span class="st">&quot;regression&quot;</span>)</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>ols_spec</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># OLS</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>ols_spec <span class="ot">&lt;-</span> <span class="fu">linear_reg</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">&quot;lm&quot;</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_mode</span>(<span class="st">&quot;regression&quot;</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Lasso (mixture = 1)</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>lasso_spec <span class="ot">&lt;-</span> <span class="fu">linear_reg</span>(<span class="at">penalty =</span> <span class="fl">0.01</span>, <span class="at">mixture =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">&quot;glmnet&quot;</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_mode</span>(<span class="st">&quot;regression&quot;</span>)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Ridge (mixture = 0)</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>ridge_spec <span class="ot">&lt;-</span> <span class="fu">linear_reg</span>(<span class="at">penalty =</span> <span class="fl">0.01</span>, <span class="at">mixture =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">&quot;glmnet&quot;</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_mode</span>(<span class="st">&quot;regression&quot;</span>)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Random Forest</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>rf_spec <span class="ot">&lt;-</span> <span class="fu">rand_forest</span>(<span class="at">trees =</span> <span class="dv">500</span>, <span class="at">min_n =</span> <span class="dv">5</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">&quot;ranger&quot;</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_mode</span>(<span class="st">&quot;regression&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Loading and displaying the saved model specifications:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>ols_spec</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear Regression Model Specification (regression)
 
 Computational engine: lm </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(ols_spec, <span class="at">file =</span> <span class="st">&quot;results/ols_spec.rda&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Lasso:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>lasso_spec <span class="ot">&lt;-</span> <span class="fu">linear_reg</span>(<span class="at">penalty =</span> <span class="fl">0.01</span>, <span class="at">mixture =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">&quot;glmnet&quot;</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_mode</span>(<span class="st">&quot;regression&quot;</span>)</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>lasso_spec</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>lasso_spec</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear Regression Model Specification (regression)
 
@@ -2751,15 +2591,7 @@ Main Arguments:
 
 Computational engine: glmnet </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(lasso_spec, <span class="at">file =</span> <span class="st">&quot;results/lasso_spec.rda&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Ridge:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>ridge_spec <span class="ot">&lt;-</span> <span class="fu">linear_reg</span>(<span class="at">penalty =</span> <span class="fl">0.01</span>, <span class="at">mixture =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">&quot;glmnet&quot;</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_mode</span>(<span class="st">&quot;regression&quot;</span>)</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>ridge_spec</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>ridge_spec</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Linear Regression Model Specification (regression)
 
@@ -2769,17 +2601,7 @@ Main Arguments:
 
 Computational engine: glmnet </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(ridge_spec, <span class="at">file =</span> <span class="st">&quot;results/ridge_spec.rda&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Random Forest:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">5677</span>) </span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>rf_spec <span class="ot">&lt;-</span> <span class="fu">rand_forest</span>(<span class="at">trees =</span> <span class="dv">500</span>, <span class="at">min_n =</span> <span class="dv">5</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">&quot;ranger&quot;</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_mode</span>(<span class="at">mode =</span> <span class="st">&quot;regression&quot;</span>) </span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>rf_spec</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>rf_spec</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Random Forest Model Specification (regression)
 
@@ -2789,9 +2611,7 @@ Main Arguments:
 
 Computational engine: ranger </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(rf_spec, <span class="at">file =</span> <span class="st">&quot;results/rf_spec.rda&quot;</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><em>Hint: Code should be set up and run in an R script. Include the necessary <strong>display</strong> code to demonstrate you have completed what was asked.</em></p>
 </div>
 </div>
 </section>
@@ -2811,16 +2631,18 @@ Computational engine: ranger </code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
+<p>The recipe was created in <code>03_recipe_workflow.R</code>. Here is the display code:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>kc_rec <span class="ot">&lt;-</span> <span class="fu">recipe</span>(</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  price_log10 <span class="sc">~</span> waterfront <span class="sc">+</span> sqft_living <span class="sc">+</span> yr_built <span class="sc">+</span> bedrooms, </span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> kc_train</span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span> </span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_dummy</span>(<span class="fu">all_nominal_predictors</span>())   </span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>kc_rec</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>kc_rec <span class="ot">&lt;-</span> <span class="fu">recipe</span>(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  price_log10 <span class="sc">~</span> waterfront <span class="sc">+</span> sqft_living <span class="sc">+</span> yr_built <span class="sc">+</span> bedrooms, </span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> kc_train</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span> </span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_dummy</span>(<span class="fu">all_nominal_predictors</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><em>Hint: Code should be set up and run in an R script. Include the necessary <strong>display</strong> code to demonstrate you have completed what was asked.</em></p>
+<p>Loading and displaying the saved recipe:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>kc_rec</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </div>
 </div>
 </section>
@@ -2837,13 +2659,31 @@ Computational engine: ranger </code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>OLS:</p>
+<p>The workflows were created in <code>03_recipe_workflow.R</code>. Here is the display code:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>ols_wkflow <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_model</span>(ols_spec) <span class="sc">|&gt;</span> </span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_recipe</span>(kc_rec)</span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(ols_wkflow)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># OLS workflow</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>ols_wkflow <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_model</span>(ols_spec) <span class="sc">|&gt;</span> </span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_recipe</span>(kc_rec)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Lasso workflow</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>lasso_wkflow <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_model</span>(lasso_spec) <span class="sc">|&gt;</span> </span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_recipe</span>(kc_rec)</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Ridge workflow</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>ridge_wkflow <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_model</span>(ridge_spec) <span class="sc">|&gt;</span> </span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_recipe</span>(kc_rec)</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Random Forest workflow</span></span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>rf_wkflow <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_model</span>(rf_spec) <span class="sc">|&gt;</span> </span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_recipe</span>(kc_rec)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Loading and displaying the saved workflows:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>ols_wkflow</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>══ Workflow ════════════════════════════════════════════════════════════════════
 Preprocessor: Recipe
@@ -2859,14 +2699,7 @@ Linear Regression Model Specification (regression)
 
 Computational engine: lm </code></pre>
 </div>
-</div>
-<p>Lasso:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>lasso_wkflow <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_model</span>(lasso_spec) <span class="sc">|&gt;</span> </span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_recipe</span>(kc_rec)</span>
-<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(lasso_wkflow)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>lasso_wkflow</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>══ Workflow ════════════════════════════════════════════════════════════════════
 Preprocessor: Recipe
@@ -2886,14 +2719,7 @@ Main Arguments:
 
 Computational engine: glmnet </code></pre>
 </div>
-</div>
-<p>Ridge:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>ridge_wkflow <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_model</span>(ridge_spec) <span class="sc">|&gt;</span> </span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_recipe</span>(kc_rec)</span>
-<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(ridge_wkflow)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>ridge_wkflow</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>══ Workflow ════════════════════════════════════════════════════════════════════
 Preprocessor: Recipe
@@ -2913,16 +2739,7 @@ Main Arguments:
 
 Computational engine: glmnet </code></pre>
 </div>
-</div>
-<p>Random Forest:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">5677</span>) </span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>rf_wkflow <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_model</span>(rf_spec) <span class="sc">|&gt;</span> </span>
-<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_recipe</span>(kc_rec)</span>
-<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(rf_wkflow)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>rf_wkflow</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>══ Workflow ════════════════════════════════════════════════════════════════════
 Preprocessor: Recipe
@@ -2943,7 +2760,6 @@ Main Arguments:
 Computational engine: ranger </code></pre>
 </div>
 </div>
-<p><em>Hint: Code should be set up and run in an R script. Include the necessary <strong>display</strong> code to demonstrate you have completed what was asked.</em></p>
 </div>
 </div>
 </section>
@@ -2960,225 +2776,20 @@ Computational engine: ranger </code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Loading:</p>
+<p>The workflows were fit in <code>03_recipe_workflow.R</code>. Here is the display code:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># load training data </span></span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">&quot;data/kc_train.rda&quot;</span>)</span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="co"># load model specifications</span></span>
-<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">&quot;results/ols_spec.rda&quot;</span>)</span>
-<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">&quot;results/lasso_spec.rda&quot;</span>)</span>
-<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">&quot;results/ridge_spec.rda&quot;</span>)</span>
-<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">&quot;results/rf_spec.rda&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>ols_fit <span class="ot">&lt;-</span> <span class="fu">fit</span>(ols_wkflow, kc_train)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>lasso_fit <span class="ot">&lt;-</span> <span class="fu">fit</span>(lasso_wkflow, kc_train)</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>ridge_fit <span class="ot">&lt;-</span> <span class="fu">fit</span>(ridge_wkflow, kc_train)</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">5677</span>)</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>rf_fit <span class="ot">&lt;-</span> <span class="fu">fit</span>(rf_wkflow, kc_train)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>OLS:</p>
+<p>Loading the saved fitted models:</p>
+<p>Comparing models using <code>broom::tidy()</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>ols_fit <span class="ot">&lt;-</span> <span class="fu">fit</span>(ols_wkflow, kc_train)</span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(ols_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>══ Workflow [trained] ══════════════════════════════════════════════════════════
-Preprocessor: Recipe
-Model: linear_reg()
-
-── Preprocessor ────────────────────────────────────────────────────────────────
-1 Recipe Step
-
-• step_dummy()
-
-── Model ───────────────────────────────────────────────────────────────────────
-
-Call:
-stats::lm(formula = ..y ~ ., data = data)
-
-Coefficients:
-  (Intercept)    sqft_living       yr_built       bedrooms  waterfront_X1  
-    7.6861795      0.0001958     -0.0011971     -0.0205383      0.2425189  </code></pre>
-</div>
-</div>
-<p>Lasso:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>lasso_fit <span class="ot">&lt;-</span> <span class="fu">fit</span>(lasso_wkflow, kc_train)</span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(lasso_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>══ Workflow [trained] ══════════════════════════════════════════════════════════
-Preprocessor: Recipe
-Model: linear_reg()
-
-── Preprocessor ────────────────────────────────────────────────────────────────
-1 Recipe Step
-
-• step_dummy()
-
-── Model ───────────────────────────────────────────────────────────────────────
-
-Call:  glmnet::glmnet(x = maybe_matrix(x), y = y, family = &quot;gaussian&quot;,      alpha = ~1) 
-
-   Df  %Dev   Lambda
-1   0  0.00 0.158900
-2   1  8.21 0.144800
-3   1 15.02 0.131900
-4   1 20.68 0.120200
-5   1 25.38 0.109500
-6   1 29.28 0.099800
-7   1 32.52 0.090930
-8   1 35.21 0.082860
-9   1 37.44 0.075500
-10  1 39.29 0.068790
-11  1 40.83 0.062680
-12  1 42.11 0.057110
-13  1 43.17 0.052040
-14  1 44.05 0.047410
-15  1 44.78 0.043200
-16  1 45.39 0.039360
-17  1 45.89 0.035870
-18  1 46.31 0.032680
-19  1 46.65 0.029780
-20  1 46.94 0.027130
-21  2 47.32 0.024720
-22  3 47.96 0.022530
-23  3 48.55 0.020520
-24  3 49.05 0.018700
-25  3 49.46 0.017040
-26  3 49.80 0.015530
-27  3 50.09 0.014150
-28  3 50.32 0.012890
-29  3 50.52 0.011740
-30  3 50.68 0.010700
-31  3 50.82 0.009751
-32  3 50.93 0.008884
-33  4 51.03 0.008095
-34  4 51.19 0.007376
-35  4 51.32 0.006721
-36  4 51.43 0.006124
-37  4 51.52 0.005580
-38  4 51.59 0.005084
-39  4 51.65 0.004632
-40  4 51.70 0.004221
-41  4 51.74 0.003846
-42  4 51.78 0.003504
-43  4 51.81 0.003193
-44  4 51.83 0.002909
-45  4 51.85 0.002651
-46  4 51.87 0.002415
-
-...
-and 19 more lines.</code></pre>
-</div>
-</div>
-<p>Ridge:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>ridge_fit <span class="ot">&lt;-</span> <span class="fu">fit</span>(ridge_wkflow, kc_train)</span>
-<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(ridge_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>══ Workflow [trained] ══════════════════════════════════════════════════════════
-Preprocessor: Recipe
-Model: linear_reg()
-
-── Preprocessor ────────────────────────────────────────────────────────────────
-1 Recipe Step
-
-• step_dummy()
-
-── Model ───────────────────────────────────────────────────────────────────────
-
-Call:  glmnet::glmnet(x = maybe_matrix(x), y = y, family = &quot;gaussian&quot;,      alpha = ~0) 
-
-    Df  %Dev  Lambda
-1    4  0.00 158.900
-2    4  0.20 144.800
-3    4  0.22 131.900
-4    4  0.24 120.200
-5    4  0.26 109.500
-6    4  0.29  99.800
-7    4  0.32  90.930
-8    4  0.35  82.860
-9    4  0.38  75.500
-10   4  0.42  68.790
-11   4  0.46  62.680
-12   4  0.51  57.110
-13   4  0.55  52.040
-14   4  0.61  47.410
-15   4  0.67  43.200
-16   4  0.73  39.360
-17   4  0.80  35.870
-18   4  0.88  32.680
-19   4  0.96  29.780
-20   4  1.05  27.130
-21   4  1.15  24.720
-22   4  1.26  22.530
-23   4  1.38  20.520
-24   4  1.51  18.700
-25   4  1.66  17.040
-26   4  1.81  15.530
-27   4  1.98  14.150
-28   4  2.17  12.890
-29   4  2.37  11.740
-30   4  2.59  10.700
-31   4  2.83   9.751
-32   4  3.09   8.884
-33   4  3.38   8.095
-34   4  3.68   7.376
-35   4  4.02   6.721
-36   4  4.38   6.124
-37   4  4.77   5.580
-38   4  5.19   5.084
-39   4  5.64   4.632
-40   4  6.13   4.221
-41   4  6.66   3.846
-42   4  7.22   3.504
-43   4  7.82   3.193
-44   4  8.47   2.909
-45   4  9.16   2.651
-46   4  9.89   2.415
-
-...
-and 54 more lines.</code></pre>
-</div>
-</div>
-<p>Random Forest:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">5677</span>)</span>
-<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>rf_fit <span class="ot">&lt;-</span> <span class="fu">fit</span>(rf_wkflow, kc_train)</span>
-<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(rf_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>══ Workflow [trained] ══════════════════════════════════════════════════════════
-Preprocessor: Recipe
-Model: rand_forest()
-
-── Preprocessor ────────────────────────────────────────────────────────────────
-1 Recipe Step
-
-• step_dummy()
-
-── Model ───────────────────────────────────────────────────────────────────────
-Ranger result
-
-Call:
- ranger::ranger(x = maybe_data_frame(x), y = y, num.trees = ~500,      min.node.size = min_rows(~5, x), num.threads = 1, verbose = FALSE,      seed = sample.int(10^5, 1)) 
-
-Type:                             Regression 
-Number of trees:                  500 
-Sample size:                      17289 
-Number of independent variables:  4 
-Mtry:                             2 
-Target node size:                 5 
-Variable importance mode:         none 
-Splitrule:                        variance 
-OOB prediction error (MSE):       0.02330158 
-R squared (OOB):                  0.5538614 </code></pre>
-</div>
-</div>
-<p>Comparison using broom::tidy():</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># OLS </span></span>
-<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>ols_tidy <span class="ot">&lt;-</span> broom<span class="sc">::</span><span class="fu">tidy</span>(ols_fit)</span>
-<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(ols_tidy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># OLS Coefficients</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>broom<span class="sc">::</span><span class="fu">tidy</span>(ols_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 5
   term           estimate  std.error statistic   p.value
@@ -3189,10 +2800,8 @@ R squared (OOB):                  0.5538614 </code></pre>
 4 bedrooms      -0.0205   0.00158        -13.0 1.36e- 38
 5 waterfront_X1  0.243    0.0142          17.1 7.84e- 65</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Lasso Coefficients</span></span>
-<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>lasso_tidy <span class="ot">&lt;-</span> broom<span class="sc">::</span><span class="fu">tidy</span>(lasso_fit)</span>
-<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(lasso_tidy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Lasso Coefficients</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>broom<span class="sc">::</span><span class="fu">tidy</span>(lasso_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 3
   term           estimate penalty
@@ -3203,10 +2812,8 @@ R squared (OOB):                  0.5538614 </code></pre>
 4 bedrooms       0           0.01
 5 waterfront_X1  0.162       0.01</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ridge Coefficients</span></span>
-<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>ridge_tidy <span class="ot">&lt;-</span> broom<span class="sc">::</span><span class="fu">tidy</span>(ridge_fit)</span>
-<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(ridge_tidy)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ridge Coefficients</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>broom<span class="sc">::</span><span class="fu">tidy</span>(ridge_fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 3
   term           estimate penalty
@@ -3218,9 +2825,9 @@ R squared (OOB):                  0.5538614 </code></pre>
 5 waterfront_X1  0.251       0.01</code></pre>
 </div>
 </div>
-<p><em>Hint: Likely loading saved results here. Suggest hiding the reading in of results.</em></p>
 <p>Comparison of OLS, Lasso, and Ridge Regression Coefficients:</p>
-<p>Intercept: The models show different intercepts: OLS (7.69), Ridge (7.25), and Lasso (6.67). The regularized models shrink the intercept compared to OLS, with Lasso showing the most shrinkage. Waterfront Effect: The waterfront_X1 coefficient is positive in all models, indicating homes on the waterfront command higher prices. OLS (0.243) and Ridge (0.251) show similar coefficients, while Lasso (0.162) shrinks this coefficient more substantially.</p>
+<p>Intercept: The models show different intercepts: OLS (7.69), Ridge (7.25), and Lasso (6.67). The regularized models shrink the intercept compared to OLS, with Lasso showing the most shrinkage.</p>
+<p>Waterfront Effect: The waterfront_X1 coefficient is positive in all models, indicating homes on the waterfront command higher prices. OLS (0.243) and Ridge (0.251) show similar coefficients, while Lasso (0.162) shrinks this coefficient more substantially.</p>
 <p>Square Footage of Living Space (sqft_living): All models show a positive relationship with living space. OLS has the highest coefficient (0.000196), followed by Ridge (0.000175) and Lasso (0.000168), demonstrating how regularization shrinks coefficients toward zero.</p>
 <p>Year Built: All models show a negative coefficient for year built, suggesting older homes have slightly higher log prices when controlling for other factors. OLS (-0.00120) shows the strongest effect, followed by Ridge (-0.000973) and Lasso (-0.000688).</p>
 <p>Bedrooms: This is where the models differ most dramatically. OLS (-0.0205) and Ridge (-0.00906) show negative coefficients, meaning more bedrooms (controlling for square footage) is associated with lower prices—likely because more bedrooms in the same space means smaller rooms. However, Lasso shrinks this coefficient to exactly 0, effectively removing bedrooms from the model. This demonstrates Lasso’s feature selection property: it identifies bedrooms as a less important predictor and eliminates it entirely.</p>
@@ -3241,32 +2848,9 @@ R squared (OOB):                  0.5538614 </code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The Random Forest model has the lowest RMSE (0.152), indicating it performs best at predicting home prices on the test set. The three linear models perform very similarly, with OLS and Ridge tied at 0.160 and Lasso slightly higher at 0.161.</p>
-<p>The random forest’s superior performance (about 5% lower RMSE than the linear models) is likely due to its ability to capture non-linear relationships and interactions between predictors that linear models cannot. For example, the effect of square footage on price may differ depending on the year the home was built, and random forests can naturally model such interactions.</p>
-<p>Interestingly, the regularized models (Lasso and Ridge) did not outperform OLS on this dataset. This suggests that overfitting is not a major concern with only 4 predictors, so the bias introduced by regularization doesn’t provide a benefit here. In fact, Lasso performed slightly worse, possibly because it eliminated the bedrooms variable which, despite its counterintuitive negative coefficient, still contained useful predictive information.</p>
+<p>The RMSE calculations were performed in <code>03_recipe_workflow.R</code>. Loading the saved results:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">&quot;data/kc_test.rda&quot;</span>)</span>
-<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>calc_rmse <span class="ot">&lt;-</span> <span class="cf">function</span>(fitted_model, test_data, model_name) {</span>
-<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>  predictions <span class="ot">&lt;-</span> <span class="fu">predict</span>(fitted_model, test_data)</span>
-<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>  rmse_result <span class="ot">&lt;-</span> test_data <span class="sc">|&gt;</span> </span>
-<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(price_log10) <span class="sc">|&gt;</span> </span>
-<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">bind_cols</span>(predictions) <span class="sc">|&gt;</span> </span>
-<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rmse</span>(price_log10, .pred)</span>
-<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a>  rmse_result<span class="sc">$</span>model <span class="ot">&lt;-</span> model_name</span>
-<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(rmse_result)</span>
-<span id="cb57-11"><a href="#cb57-11" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb57-12"><a href="#cb57-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-13"><a href="#cb57-13" aria-hidden="true" tabindex="-1"></a>ols_rmse <span class="ot">&lt;-</span> <span class="fu">calc_rmse</span>(ols_fit, kc_test, <span class="st">&quot;OLS&quot;</span>)</span>
-<span id="cb57-14"><a href="#cb57-14" aria-hidden="true" tabindex="-1"></a>lasso_rmse <span class="ot">&lt;-</span> <span class="fu">calc_rmse</span>(lasso_fit, kc_test, <span class="st">&quot;Lasso&quot;</span>)</span>
-<span id="cb57-15"><a href="#cb57-15" aria-hidden="true" tabindex="-1"></a>ridge_rmse <span class="ot">&lt;-</span> <span class="fu">calc_rmse</span>(ridge_fit, kc_test, <span class="st">&quot;Ridge&quot;</span>)</span>
-<span id="cb57-16"><a href="#cb57-16" aria-hidden="true" tabindex="-1"></a>rf_rmse <span class="ot">&lt;-</span> <span class="fu">calc_rmse</span>(rf_fit, kc_test, <span class="st">&quot;Random Forest&quot;</span>)</span>
-<span id="cb57-17"><a href="#cb57-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-18"><a href="#cb57-18" aria-hidden="true" tabindex="-1"></a>all_rmse <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(ols_rmse, lasso_rmse, ridge_rmse, rf_rmse) <span class="sc">|&gt;</span> </span>
-<span id="cb57-19"><a href="#cb57-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(model, .metric, .estimate) <span class="sc">|&gt;</span> </span>
-<span id="cb57-20"><a href="#cb57-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(.estimate)</span>
-<span id="cb57-21"><a href="#cb57-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-22"><a href="#cb57-22" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(all_rmse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>all_rmse</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 3
   model         .metric .estimate
@@ -3277,7 +2861,10 @@ R squared (OOB):                  0.5538614 </code></pre>
 4 Lasso         rmse        0.161</code></pre>
 </div>
 </div>
-<p><em>Hint: Should be using/loading saved results. Suggest hiding the loading of results.</em></p>
+<p>Interpretation:</p>
+<p>The Random Forest model has the lowest RMSE (0.152), indicating it performs best at predicting home prices on the test set. The three linear models perform very similarly, with OLS and Ridge tied at 0.160 and Lasso slightly higher at 0.161.</p>
+<p>The random forest’s superior performance (about 5% lower RMSE than the linear models) is likely due to its ability to capture non-linear relationships and interactions between predictors that linear models cannot. For example, the effect of square footage on price may differ depending on the year the home was built, and random forests can naturally model such interactions.</p>
+<p>Interestingly, the regularized models (Lasso and Ridge) did not outperform OLS on this dataset. This suggests that overfitting is not a major concern with only 4 predictors, so the bias introduced by regularization doesn’t provide a benefit here. In fact, Lasso performed slightly worse, possibly because it eliminated the bedrooms variable which, despite its counterintuitive negative coefficient, still contained useful predictive information.</p>
 </div>
 </div>
 </section>
@@ -3303,14 +2890,14 @@ R squared (OOB):                  0.5538614 </code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The original distribution is extremely right-skewed, with most lots under 50,000 sqft but extreme outliers reaching over 1.5 million sqft. This causes all the data to be compressed on the left side of the scatterplot, making it difficult to see any meaningful relationship. After applying a log transformation, the data spreads out much more evenly across the x-axis (ranging from about 3 to 6 on the log10 scale). The relationship with price_log10 becomes clearer and approximately linear.</p>
+<p>The visualizations were created in <code>04_ex4.R</code>.</p>
+<p>sqft_lot: The original distribution is extremely right-skewed, with most lots under 50,000 sqft but extreme outliers reaching over 1.5 million sqft. This causes all the data to be compressed on the left side of the scatterplot, making it difficult to see any meaningful relationship. After applying a log transformation, the data spreads out much more evenly across the x-axis (ranging from about 3 to 6 on the log10 scale). The relationship with price_log10 becomes clearer and approximately linear.</p>
+<p>Recommended transformation of log</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(kc_train, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">log10</span>(sqft_lot), <span class="at">y =</span> price_log10)) <span class="sc">+</span></span>
-<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.1</span>) <span class="sc">+</span></span>
-<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>) <span class="sc">+</span></span>
-<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;price_log10 vs log10(sqft_lot)&quot;</span>)</span>
-<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(p1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(kc_train, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">log10</span>(sqft_lot), <span class="at">y =</span> price_log10)) <span class="sc">+</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.1</span>) <span class="sc">+</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>) <span class="sc">+</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;price_log10 vs log10(sqft_lot)&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -3318,16 +2905,14 @@ R squared (OOB):                  0.5538614 </code></pre>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;results/plots/ex4_sqft_lot_relationship.png&quot;</span>, p1, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The distribution of latitude is not skewed, so skewness is not the issue. However, the scatterplot reveals a non-linear (curved) relationship between latitude and price. Prices increase steeply at lower latitudes (around 47.2-47.5), then level off at higher latitudes (around 47.6-47.8). A quadratic function (i.e. degree 2) definitely captures this curved relationship much better than a simple linear fit, as shown in the second plot where the blue curve follows the data pattern.</p>
+<p>lat: The distribution of latitude is not skewed, so skewness is not the issue. However, the scatterplot reveals a non-linear (curved) relationship between latitude and price. Prices increase steeply at lower latitudes (around 47.2-47.5), then level off at higher latitudes (around 47.6-47.8). A quadratic function (i.e. degree 2) captures this curved relationship much better than a simple linear fit.</p>
+<p>Recommended transformation: <code>step_poly(lat, degree = 2)</code></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(kc_train, <span class="fu">aes</span>(<span class="at">x =</span> lat, <span class="at">y =</span> price_log10)) <span class="sc">+</span></span>
-<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.1</span>) <span class="sc">+</span></span>
-<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">formula =</span> y <span class="sc">~</span> <span class="fu">poly</span>(x, <span class="dv">2</span>), <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>) <span class="sc">+</span></span>
-<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;price_log10 vs lat (with polynomial fit)&quot;</span>)</span>
-<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb61-6"><a href="#cb61-6" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(p2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(kc_train, <span class="fu">aes</span>(<span class="at">x =</span> lat, <span class="at">y =</span> price_log10)) <span class="sc">+</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.1</span>) <span class="sc">+</span></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">formula =</span> y <span class="sc">~</span> <span class="fu">poly</span>(x, <span class="dv">2</span>), <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>) <span class="sc">+</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;price_log10 vs lat (with polynomial fit)&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -3335,7 +2920,6 @@ R squared (OOB):                  0.5538614 </code></pre>
 </figure>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;results/plots/ex4_lat_relationship.png&quot;</span>, p2, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -3360,32 +2944,27 @@ R squared (OOB):                  0.5538614 </code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>We know the recipe is working as expected because:</p>
-<p>Dummy Encoding: The waterfront factor variable has been converted to waterfront_X1 (a numeric 0/1 indicator), confirming step_dummy() worked correctly.</p>
-<p>Log Transformation: The sqft_lot values have been log-transformed. The original values ranged from hundreds to over 1.5 million, but the transformed values now range from approximately 3.75 to 4.30 (on the log10 scale), confirming step_log() worked correctly.</p>
-<p>Polynomial Transformation: The lat variable has been replaced with lat_poly_1 and lat_poly_2, representing the linear and quadratic terms of the polynomial transformation. These orthogonal polynomial values are small numbers centered around zero, which is expected. This confirms step_poly() worked correctly.</p>
-<p>Date Feature Extraction: The original date column is gone and replaced with date_month, which is a factor containing month names (Oct, Feb, Apr, May, Dec, etc.). This confirms step_date() worked with keep_original_cols = FALSE, extracting only the month feature as requested.</p>
-<p>No Errors: The prep() and bake() functions completed without errors, indicating all steps are properly specified and compatible with the data.</p>
+<p>The new recipe was created in <code>04_ex4.R</code>. Here is the display code:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>kc_rec_new <span class="ot">&lt;-</span> <span class="fu">recipe</span>(</span>
-<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>  price_log10 <span class="sc">~</span> waterfront <span class="sc">+</span> sqft_living <span class="sc">+</span> sqft_lot <span class="sc">+</span> bedrooms <span class="sc">+</span> lat <span class="sc">+</span> date, </span>
-<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> kc_train</span>
-<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span> </span>
-<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_dummy</span>(<span class="fu">all_nominal_predictors</span>()) <span class="sc">|&gt;</span> </span>
-<span id="cb63-6"><a href="#cb63-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_log</span>(sqft_lot, <span class="at">base =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb63-7"><a href="#cb63-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_poly</span>(lat, <span class="at">degree =</span> <span class="dv">2</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb63-8"><a href="#cb63-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_date</span>(date, <span class="at">features =</span> <span class="st">&quot;month&quot;</span>, <span class="at">keep_original_cols =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb63-9"><a href="#cb63-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb63-10"><a href="#cb63-10" aria-hidden="true" tabindex="-1"></a><span class="co"># new recipe </span></span>
-<span id="cb63-11"><a href="#cb63-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb63-12"><a href="#cb63-12" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(kc_rec_new)</span>
-<span id="cb63-13"><a href="#cb63-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb63-14"><a href="#cb63-14" aria-hidden="true" tabindex="-1"></a><span class="co"># check that recipe works by prepping and baking</span></span>
-<span id="cb63-15"><a href="#cb63-15" aria-hidden="true" tabindex="-1"></a>kc_rec_new_prepped <span class="ot">&lt;-</span> kc_rec_new <span class="sc">|&gt;</span> </span>
-<span id="cb63-16"><a href="#cb63-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">prep</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb63-17"><a href="#cb63-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bake</span>(<span class="at">new_data =</span> <span class="cn">NULL</span>)</span>
-<span id="cb63-18"><a href="#cb63-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb63-19"><a href="#cb63-19" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">head</span>(kc_rec_new_prepped))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>kc_rec_new <span class="ot">&lt;-</span> <span class="fu">recipe</span>(</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  price_log10 <span class="sc">~</span> waterfront <span class="sc">+</span> sqft_living <span class="sc">+</span> sqft_lot <span class="sc">+</span> bedrooms <span class="sc">+</span> lat <span class="sc">+</span> date, </span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> kc_train</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span> </span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_dummy</span>(<span class="fu">all_nominal_predictors</span>()) <span class="sc">|&gt;</span> </span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_log</span>(sqft_lot, <span class="at">base =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_poly</span>(lat, <span class="at">degree =</span> <span class="dv">2</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_date</span>(date, <span class="at">features =</span> <span class="st">&quot;month&quot;</span>, <span class="at">keep_original_cols =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Loading and verifying the saved recipe:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Display recipe</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>kc_rec_new</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Check that recipe works by prepping and baking</span></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>kc_rec_new <span class="sc">|&gt;</span> </span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">prep</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bake</span>(<span class="at">new_data =</span> <span class="cn">NULL</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 8
   sqft_living sqft_lot bedrooms price_log10 waterfront_X1 lat_poly_1 lat_poly_2
@@ -3398,14 +2977,24 @@ R squared (OOB):                  0.5538614 </code></pre>
 6        1250     3.99        3        5.36             0   -0.0124     0.00629
 # ℹ 1 more variable: date_month &lt;fct&gt;</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">names</span>(kc_rec_new_prepped)) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Show column names</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>kc_rec_new <span class="sc">|&gt;</span> </span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">prep</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bake</span>(<span class="at">new_data =</span> <span class="cn">NULL</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">names</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] &quot;sqft_living&quot;   &quot;sqft_lot&quot;      &quot;bedrooms&quot;      &quot;price_log10&quot;  
 [5] &quot;waterfront_X1&quot; &quot;lat_poly_1&quot;    &quot;lat_poly_2&quot;    &quot;date_month&quot;   </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(kc_rec_new, <span class="at">file =</span> <span class="st">&quot;results/recipe/kc_rec_new.rda&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><em>Hint: Code should be set up and run in an R script. Include the necessary <strong>display</strong> code to demonstrate you have completed what was asked.</em></p>
+<p>How we know the recipe is working as expected:</p>
+<ol type="1">
+<li><p>Dummy Encoding: The waterfront factor variable has been converted to waterfront_X1 (a numeric 0/1 indicator), confirming step_dummy() worked correctly.</p></li>
+<li><p>Log Transformation: The sqft_lot values have been log-transformed. The original values ranged from hundreds to over 1.5 million, but the transformed values now range from approximately 3.75 to 4.30 (on the log10 scale), confirming step_log() worked correctly.</p></li>
+<li><p>Polynomial Transformation: The lat variable has been replaced with lat_poly_1 and lat_poly_2, representing the linear and quadratic terms of the polynomial transformation. These orthogonal polynomial values are small numbers centered around zero, which is expected. This confirms step_poly() worked correctly.</p></li>
+<li><p>Date Feature Extraction: The original date column is gone and replaced with date_month, which is a factor containing month names (Oct, Feb, Apr, May, Dec, etc.). This confirms step_date() worked with keep_original_cols = FALSE, extracting only the month feature as requested.</p></li>
+<li><p>No Errors: The prep() and bake() functions completed without errors, indicating all steps are properly specified and compatible with the data.</p></li>
+</ol>
 </div>
 </div>
 </section>
@@ -3423,89 +3012,38 @@ R squared (OOB):                  0.5538614 </code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The new recipe makes a significant difference! The RMSE decreased from 0.160 (original OLS) to 0.129 (new OLS with expanded recipe), a reduction of approximately 19%. Remarkably, the new OLS model with the expanded recipe now outperforms the Random Forest model from Exercise 3 (0.129 vs 0.152). This demonstrates that thoughtful feature engineering can be more impactful than choosing a more complex algorithm. The improvement comes from several factors:</p>
-<p>Adding latitude (lat) — This captures geographic price variation across King County. The polynomial transformation allows the model to capture the non-linear relationship where prices are highest in certain areas (likely near Seattle/Bellevue) and taper off at the edges of the county. Adding lot size (sqft_lot) — This provides additional property information. The log transformation handles the extreme skewness in lot sizes, allowing the model to better utilize this predictor. Adding month (date_month) — This captures seasonal variation in home prices. The coefficients show prices tend to be highest in spring months (March, April) and lowest in winter months (November, December). Appropriate transformations — The log transformation for sqft_lot and polynomial transformation for lat linearize relationships that would otherwise be poorly captured by a linear model.</p>
+<p>The new workflow was created and fit in <code>04_ex4.R</code>. Here is the display code:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="co"># create new workflow with OLS and new recipe </span></span>
-<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>ols_wkflow_new <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_model</span>(ols_spec) <span class="sc">|&gt;</span> </span>
-<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_recipe</span>(kc_rec_new) </span>
-<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb68-7"><a href="#cb68-7" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(ols_wkflow_new) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>══ Workflow ════════════════════════════════════════════════════════════════════
-Preprocessor: Recipe
-Model: linear_reg()
-
-── Preprocessor ────────────────────────────────────────────────────────────────
-4 Recipe Steps
-
-• step_dummy()
-• step_log()
-• step_poly()
-• step_date()
-
-── Model ───────────────────────────────────────────────────────────────────────
-Linear Regression Model Specification (regression)
-
-Computational engine: lm </code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>ols_wkflow_new <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_model</span>(ols_spec) <span class="sc">|&gt;</span> </span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_recipe</span>(kc_rec_new)</span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>ols_fit_new <span class="ot">&lt;-</span> <span class="fu">fit</span>(ols_wkflow_new, kc_train)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co"># fit the workflow</span></span>
-<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>ols_fit_new <span class="ot">&lt;-</span> <span class="fu">fit</span>(ols_wkflow_new, kc_train)</span>
-<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(ols_fit_new) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>══ Workflow [trained] ══════════════════════════════════════════════════════════
-Preprocessor: Recipe
-Model: linear_reg()
-
-── Preprocessor ────────────────────────────────────────────────────────────────
-4 Recipe Steps
-
-• step_dummy()
-• step_log()
-• step_poly()
-• step_date()
-
-── Model ───────────────────────────────────────────────────────────────────────
-
-Call:
-stats::lm(formula = ..y ~ ., data = data)
-
-Coefficients:
-  (Intercept)    sqft_living       sqft_lot       bedrooms  waterfront_X1  
-    5.3678620      0.0001718     -0.0083933     -0.0118195      0.2831842  
-   lat_poly_1     lat_poly_2  date_monthFeb  date_monthMar  date_monthApr  
-   12.4299291     -4.4280427      0.0093982      0.0274533      0.0319846  
-date_monthMay  date_monthJun  date_monthJul  date_monthAug  date_monthSep  
-    0.0142192      0.0123054      0.0079413      0.0084493      0.0060103  
-date_monthOct  date_monthNov  date_monthDec  
-    0.0054978      0.0014088      0.0011224  </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="co"># make predictions and calculate RMSE</span></span>
-<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>ols_pred_new <span class="ot">&lt;-</span> <span class="fu">predict</span>(ols_fit_new, kc_test)</span>
-<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb72-5"><a href="#cb72-5" aria-hidden="true" tabindex="-1"></a>ols_rmse_new <span class="ot">&lt;-</span> kc_test <span class="sc">|&gt;</span> </span>
-<span id="cb72-6"><a href="#cb72-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(price_log10) <span class="sc">|&gt;</span> </span>
-<span id="cb72-7"><a href="#cb72-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_cols</span>(ols_pred_new) <span class="sc">|&gt;</span> </span>
-<span id="cb72-8"><a href="#cb72-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rmse</span>(price_log10, .pred)</span>
-<span id="cb72-9"><a href="#cb72-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb72-10"><a href="#cb72-10" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(ols_rmse_new) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Loading the saved results:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Make predictions and calculate RMSE</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>ols_pred_new <span class="ot">&lt;-</span> <span class="fu">predict</span>(ols_fit_new, kc_test)</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>ols_rmse_new <span class="ot">&lt;-</span> kc_test <span class="sc">|&gt;</span> </span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(price_log10) <span class="sc">|&gt;</span> </span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_cols</span>(ols_pred_new) <span class="sc">|&gt;</span> </span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rmse</span>(price_log10, .pred)</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>ols_rmse_new</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 3
   .metric .estimator .estimate
   &lt;chr&gt;   &lt;chr&gt;          &lt;dbl&gt;
 1 rmse    standard       0.129</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="co"># load previous RMSE results for comparison</span></span>
-<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">&quot;results/all_rmse.rda&quot;</span>)</span>
-<span id="cb74-4"><a href="#cb74-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb74-5"><a href="#cb74-5" aria-hidden="true" tabindex="-1"></a><span class="co"># previous wflow RMSE</span></span>
-<span id="cb74-6"><a href="#cb74-6" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(all_rmse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare to previous results</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Previous workflow RMSEs:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Previous workflow RMSEs:</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>all_rmse</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 3
   model         .metric .estimate
@@ -3515,15 +3053,22 @@ date_monthOct  date_monthNov  date_monthDec
 3 Ridge         rmse        0.160
 4 Lasso         rmse        0.161</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="co"># new wflow RMSE</span></span>
-<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(ols_rmse_new<span class="sc">$</span>.estimate) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">New OLS workflow RMSE:&quot;</span>, ols_rmse_new<span class="sc">$</span>.estimate)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.1288793</code></pre>
+<pre><code>
+New OLS workflow RMSE: 0.1288793</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(ols_fit_new, <span class="at">file =</span> <span class="st">&quot;results/fitted_models/ols_fit_new.rda&quot;</span>)</span>
-<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a><span class="fu">save</span>(ols_wkflow_new, <span class="at">file =</span> <span class="st">&quot;results/workflow/ols_wkflow_new.rda&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>Interpretation:</p>
+<p>The new recipe makes a significant difference! The RMSE decreased from 0.160 (original OLS) to 0.129 (new OLS with expanded recipe), a reduction of approximately 19%.</p>
+<p>Remarkably, the new OLS model with the expanded recipe now outperforms the Random Forest model from Exercise 3 (0.129 vs 0.152). This demonstrates that thoughtful feature engineering can be more impactful than choosing a more complex algorithm.</p>
+<p>The improvement comes from several factors:</p>
+<ul>
+<li><p>Adding latitude (lat): This captures geographic price variation across King County. The polynomial transformation allows the model to capture the non-linear relationship where prices are highest in certain areas (likely near Seattle/Bellevue) and taper off at the edges of the county.</p></li>
+<li><p>Adding lot size (sqft_lot): This provides additional property information. The log transformation handles the extreme skewness in lot sizes, allowing the model to better utilize this predictor.</p></li>
+<li><p>Adding month (date_month): This captures seasonal variation in home prices. The coefficients show prices tend to be highest in spring months (March, April) and lowest in winter months (November, December).</p></li>
+<li><p>Appropriate transformations: The log transformation for sqft_lot and polynomial transformation for lat linearize relationships that would otherwise be poorly captured by a linear model.</p></li>
+</ul>
 </div>
 </div>
 </section>
@@ -3540,35 +3085,9 @@ date_monthOct  date_monthNov  date_monthDec
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Proportion of predicted prices within 25% of actual: 65.3% (2,823 out of 4,324 homes) Is this surprising? This result is reasonably good and not particularly surprising for a housing price prediction model. Here’s why:</p>
-<p>Housing prices are inherently difficult to predict — Many factors that affect home prices are not captured in our model, such as interior condition, recent renovations, view quality, neighborhood desirability, school district ratings, proximity to amenities, and unique features of individual homes. We’re using a relatively simple model — With only 6 predictors (waterfront, sqft_living, sqft_lot, bedrooms, lat, and month), we’re capturing the major drivers of home prices but missing many nuances. A more comprehensive model with additional features would likely perform better. The 25% threshold is fairly tight for real estate — A $500,000 home would need to be predicted between $375,000 and $625,000 to be considered “within 25%.” Given the many unobserved factors that influence home prices, having about two-thirds of predictions fall within this range is reasonable. Comparison to expectations — In practice, professional home appraisals typically aim for accuracy within 5-10% of sale price. Our model achieving 65% of predictions within 25% suggests it captures the broad patterns but lacks the precision needed for formal valuations. The remaining 35% — The homes where predictions fall outside the 25% range are likely those with unusual characteristics (very high-end properties, unique locations, or homes with features not captured by our predictors).</p>
-<p>Overall, this model would be useful for rough estimates or initial screening of home values, but would need additional features and refinement for more precise applications like appraisals or setting listing prices.</p>
+<p>The calculations were performed in <code>04_ex4.R</code>. Loading and displaying results:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="co"># create predictions dataset</span></span>
-<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>predictions_df <span class="ot">&lt;-</span> kc_test <span class="sc">|&gt;</span> </span>
-<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(price, price_log10) <span class="sc">|&gt;</span> </span>
-<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_cols</span>(ols_pred_new) <span class="sc">|&gt;</span> </span>
-<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb79-6"><a href="#cb79-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># convert predictions back to original price scale</span></span>
-<span id="cb79-7"><a href="#cb79-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">pred_price =</span> <span class="dv">10</span><span class="sc">^</span>.pred,</span>
-<span id="cb79-8"><a href="#cb79-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># calculate the ratio of predicted to actual</span></span>
-<span id="cb79-9"><a href="#cb79-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">ratio =</span> pred_price <span class="sc">/</span> price,</span>
-<span id="cb79-10"><a href="#cb79-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># calculate absolute percentage error</span></span>
-<span id="cb79-11"><a href="#cb79-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">pct_error =</span> <span class="fu">abs</span>((pred_price <span class="sc">-</span> price) <span class="sc">/</span> price) <span class="sc">*</span> <span class="dv">100</span>,</span>
-<span id="cb79-12"><a href="#cb79-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># check if within 25%</span></span>
-<span id="cb79-13"><a href="#cb79-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">within_25pct =</span> pct_error <span class="sc">&lt;=</span> <span class="dv">25</span></span>
-<span id="cb79-14"><a href="#cb79-14" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb79-15"><a href="#cb79-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb79-16"><a href="#cb79-16" aria-hidden="true" tabindex="-1"></a><span class="co"># calculate proportion within 25%</span></span>
-<span id="cb79-17"><a href="#cb79-17" aria-hidden="true" tabindex="-1"></a>within_25_summary <span class="ot">&lt;-</span> predictions_df <span class="sc">|&gt;</span> </span>
-<span id="cb79-18"><a href="#cb79-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
-<span id="cb79-19"><a href="#cb79-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_total =</span> <span class="fu">n</span>(),</span>
-<span id="cb79-20"><a href="#cb79-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_within_25 =</span> <span class="fu">sum</span>(within_25pct),</span>
-<span id="cb79-21"><a href="#cb79-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">proportion_within_25 =</span> <span class="fu">mean</span>(within_25pct),</span>
-<span id="cb79-22"><a href="#cb79-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">percentage_within_25 =</span> <span class="fu">mean</span>(within_25pct) <span class="sc">*</span> <span class="dv">100</span></span>
-<span id="cb79-23"><a href="#cb79-23" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb79-24"><a href="#cb79-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb79-25"><a href="#cb79-25" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(within_25_summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>within_25_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 4
   n_total n_within_25 proportion_within_25 percentage_within_25
@@ -3576,6 +3095,12 @@ date_monthOct  date_monthNov  date_monthDec
 1    4324        2823                0.653                 65.3</code></pre>
 </div>
 </div>
+<p>Proportion of predicted prices within 25% of actual: 65.3% (2,823 out of 4,324 homes)</p>
+<p>This result is reasonably good and not particularly surprising for a housing price prediction model. Housing prices are difficult to predict since many factors that affect home prices are not captured in our model, such as interior condition, recent renovations, view quality, neighborhood desirability, school district ratings, proximity to amenities, and unique features of individual homes.</p>
+<p>We’re using a simpler model with only 6 predictors (waterfront, sqft_living, sqft_lot, bedrooms, lat, and month), so we’re capturing the major drivers of home prices but missing many nuances. A more comprehensive model with additional features would likely perform better. The 25% threshold is fairly tight for real estate; a $500,000 home would need to be predicted between $375,000 and $625,000 to be considered “within 25%.” Given the many unobserved factors that influence home prices, having about two-thirds of predictions fall within this range is reasonable.</p>
+<p>In practice, professional home appraisals typically aim for accuracy within 5-10% of sale price. Our model achieving 65% of predictions within 25% suggests it gets the broad patterns but doesn’t have the precision needed for formal evaluations.</p>
+<p>The remaining 35% of homes where predictions fall outside the 25% range are likely those with unusual characteristics (very high-end properties, unique locations, or homes with features not captured by our predictors).</p>
+<p>Overall, this model would be useful for rough estimates or initial screening of home values, but would need additional features and refinement for more precise applications like appraisals or setting listing prices.</p>
 </div>
 </div>
 </section>
@@ -3607,60 +3132,36 @@ Important
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The workflowsets package provides an efficient way to manage and compare multiple model-recipe combinations. The workflow set contains 4 workflows, each combining the same base recipe with a different model specification: base_recipe_ols (OLS linear regression), base_recipe_lasso (Lasso regression with penalty = 0.01 and mixture = 1), base_recipe_ridge (Ridge regression with penalty = 0.01 and mixture = 0), and base_recipe_rf (Random forest with trees = 500 and min_n = 5).</p>
-<p>Test Set Results: On the test set, the Random Forest workflow achieved the lowest RMSE at 0.152, followed by OLS and Ridge tied at 0.160, and Lasso slightly behind at 0.161.</p>
-<p>Cross-Validation Results: The 5-fold cross-validation results are consistent with the test set results. Random Forest ranked first with a mean RMSE of 0.153 (std error: 0.000902), followed by OLS in second place with 0.158 (std error: 0.000776), Ridge in third with 0.159 (std error: 0.000715), and Lasso in fourth with 0.160 (std error: 0.000600). The small standard errors (all less than 0.001) indicate stable performance across folds.</p>
-<p>Key Advantages of Using workflowsets: The workflowsets package offers several advantages. First, it provides organization by combining all four model specifications with the recipe in a single, organized tibble object, making it easy to track and manage multiple modeling approaches. Second, it offers scalability—if we had multiple recipes with different predictors or transformations, workflow_set() with cross = TRUE would automatically create all recipe-model combinations. Third, it enables efficient fitting through the workflow_map() function, which applies the same fitting procedure to all workflows in a single call rather than writing repetitive code for each model. Fourth, it facilitates easy comparison through built-in functions like collect_metrics(), rank_results(), and autoplot() that make it straightforward to compare model performance and visualize results. Finally, it supports reproducibility by using seeds and a consistent structure, ensuring the entire analysis is reproducible and well-documented. This approach would be especially valuable when comparing many different model types, testing multiple feature engineering strategies, or conducting hyperparameter tuning across multiple models simultaneously.</p>
+<p>The workflow set was created in <code>05_grad.R</code>. Here is the display code:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: Define all model specifications ----</span></span>
-<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a>ols_spec <span class="ot">&lt;-</span> <span class="fu">linear_reg</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb81-4"><a href="#cb81-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">&quot;lm&quot;</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb81-5"><a href="#cb81-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_mode</span>(<span class="st">&quot;regression&quot;</span>)</span>
-<span id="cb81-6"><a href="#cb81-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb81-7"><a href="#cb81-7" aria-hidden="true" tabindex="-1"></a>lasso_spec <span class="ot">&lt;-</span> <span class="fu">linear_reg</span>(<span class="at">penalty =</span> <span class="fl">0.01</span>, <span class="at">mixture =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb81-8"><a href="#cb81-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">&quot;glmnet&quot;</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb81-9"><a href="#cb81-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_mode</span>(<span class="st">&quot;regression&quot;</span>)</span>
-<span id="cb81-10"><a href="#cb81-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb81-11"><a href="#cb81-11" aria-hidden="true" tabindex="-1"></a>ridge_spec <span class="ot">&lt;-</span> <span class="fu">linear_reg</span>(<span class="at">penalty =</span> <span class="fl">0.01</span>, <span class="at">mixture =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb81-12"><a href="#cb81-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">&quot;glmnet&quot;</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb81-13"><a href="#cb81-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_mode</span>(<span class="st">&quot;regression&quot;</span>)</span>
-<span id="cb81-14"><a href="#cb81-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb81-15"><a href="#cb81-15" aria-hidden="true" tabindex="-1"></a>rf_spec <span class="ot">&lt;-</span> <span class="fu">rand_forest</span>(<span class="at">trees =</span> <span class="dv">500</span>, <span class="at">min_n =</span> <span class="dv">5</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb81-16"><a href="#cb81-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">&quot;ranger&quot;</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb81-17"><a href="#cb81-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_mode</span>(<span class="st">&quot;regression&quot;</span>)</span>
-<span id="cb81-18"><a href="#cb81-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb81-19"><a href="#cb81-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2: Define the recipe ----</span></span>
-<span id="cb81-20"><a href="#cb81-20" aria-hidden="true" tabindex="-1"></a><span class="co"># (Same as Exercise 3 Task 1)</span></span>
-<span id="cb81-21"><a href="#cb81-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb81-22"><a href="#cb81-22" aria-hidden="true" tabindex="-1"></a>kc_rec <span class="ot">&lt;-</span> <span class="fu">recipe</span>(</span>
-<span id="cb81-23"><a href="#cb81-23" aria-hidden="true" tabindex="-1"></a>  price_log10 <span class="sc">~</span> waterfront <span class="sc">+</span> sqft_living <span class="sc">+</span> yr_built <span class="sc">+</span> bedrooms, </span>
-<span id="cb81-24"><a href="#cb81-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> kc_train</span>
-<span id="cb81-25"><a href="#cb81-25" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span> </span>
-<span id="cb81-26"><a href="#cb81-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_dummy</span>(<span class="fu">all_nominal_predictors</span>())</span>
-<span id="cb81-27"><a href="#cb81-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb81-28"><a href="#cb81-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 3: Create a list of model specifications ----</span></span>
-<span id="cb81-29"><a href="#cb81-29" aria-hidden="true" tabindex="-1"></a><span class="co"># The list names will become identifiers in the workflow set</span></span>
-<span id="cb81-30"><a href="#cb81-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb81-31"><a href="#cb81-31" aria-hidden="true" tabindex="-1"></a>model_list <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb81-32"><a href="#cb81-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">ols =</span> ols_spec,</span>
-<span id="cb81-33"><a href="#cb81-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">lasso =</span> lasso_spec,</span>
-<span id="cb81-34"><a href="#cb81-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">ridge =</span> ridge_spec,</span>
-<span id="cb81-35"><a href="#cb81-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">rf =</span> rf_spec</span>
-<span id="cb81-36"><a href="#cb81-36" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb81-37"><a href="#cb81-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb81-38"><a href="#cb81-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 4: Create the workflow set ----</span></span>
-<span id="cb81-39"><a href="#cb81-39" aria-hidden="true" tabindex="-1"></a><span class="co"># workflow_set() creates all combinations of recipes and models</span></span>
-<span id="cb81-40"><a href="#cb81-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb81-41"><a href="#cb81-41" aria-hidden="true" tabindex="-1"></a>kc_wkflow_set <span class="ot">&lt;-</span> <span class="fu">workflow_set</span>(</span>
-<span id="cb81-42"><a href="#cb81-42" aria-hidden="true" tabindex="-1"></a>  <span class="at">preproc =</span> <span class="fu">list</span>(<span class="at">base_recipe =</span> kc_rec),  <span class="co"># Can have multiple recipes</span></span>
-<span id="cb81-43"><a href="#cb81-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">models =</span> model_list,</span>
-<span id="cb81-44"><a href="#cb81-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">cross =</span> <span class="cn">TRUE</span>  <span class="co"># Create all combinations</span></span>
-<span id="cb81-45"><a href="#cb81-45" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb81-46"><a href="#cb81-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb81-47"><a href="#cb81-47" aria-hidden="true" tabindex="-1"></a><span class="co"># wflow set overview</span></span>
-<span id="cb81-48"><a href="#cb81-48" aria-hidden="true" tabindex="-1"></a> </span>
-<span id="cb81-49"><a href="#cb81-49" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(kc_wkflow_set)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create list of model specifications</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>model_list <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">ols =</span> ols_spec,</span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">lasso =</span> lasso_spec,</span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">ridge =</span> ridge_spec,</span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">rf =</span> rf_spec</span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Create workflow set</span></span>
+<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a>kc_wkflow_set <span class="ot">&lt;-</span> <span class="fu">workflow_set</span>(</span>
+<span id="cb57-11"><a href="#cb57-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">preproc =</span> <span class="fu">list</span>(<span class="at">base_recipe =</span> kc_rec),</span>
+<span id="cb57-12"><a href="#cb57-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">models =</span> model_list,</span>
+<span id="cb57-13"><a href="#cb57-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">cross =</span> <span class="cn">TRUE</span></span>
+<span id="cb57-14"><a href="#cb57-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb57-15"><a href="#cb57-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-16"><a href="#cb57-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit all workflows</span></span>
+<span id="cb57-17"><a href="#cb57-17" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">5677</span>)</span>
+<span id="cb57-18"><a href="#cb57-18" aria-hidden="true" tabindex="-1"></a>fitted_workflows <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb57-19"><a href="#cb57-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(kc_wkflow_set))) {</span>
+<span id="cb57-20"><a href="#cb57-20" aria-hidden="true" tabindex="-1"></a>  wflow_id <span class="ot">&lt;-</span> kc_wkflow_set<span class="sc">$</span>wflow_id[i]</span>
+<span id="cb57-21"><a href="#cb57-21" aria-hidden="true" tabindex="-1"></a>  wflow <span class="ot">&lt;-</span> <span class="fu">extract_workflow</span>(kc_wkflow_set, wflow_id)</span>
+<span id="cb57-22"><a href="#cb57-22" aria-hidden="true" tabindex="-1"></a>  fitted_workflows[[wflow_id]] <span class="ot">&lt;-</span> <span class="fu">fit</span>(wflow, kc_train)</span>
+<span id="cb57-23"><a href="#cb57-23" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Loading the saved results:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Workflow set overview</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>kc_wkflow_set</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A workflow set/tibble: 4 × 4
   wflow_id          info             option    result    
@@ -3670,246 +3171,8 @@ Important
 3 base_recipe_ridge &lt;tibble [1 × 4]&gt; &lt;opts[0]&gt; &lt;list [0]&gt;
 4 base_recipe_rf    &lt;tibble [1 × 4]&gt; &lt;opts[0]&gt; &lt;list [0]&gt;</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 5: Fit all workflows in the set ----</span></span>
-<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a><span class="co"># We can fit each workflow individually using workflow_map()</span></span>
-<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a><span class="co"># For simple fitting without resampling, we extract and fit each workflow</span></span>
-<span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a><span class="co"># set seed for reproducibility (random forest)</span></span>
-<span id="cb83-6"><a href="#cb83-6" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">5677</span>)</span>
-<span id="cb83-7"><a href="#cb83-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb83-8"><a href="#cb83-8" aria-hidden="true" tabindex="-1"></a><span class="co"># extract and fit each workflow</span></span>
-<span id="cb83-9"><a href="#cb83-9" aria-hidden="true" tabindex="-1"></a>fitted_workflows <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
-<span id="cb83-10"><a href="#cb83-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb83-11"><a href="#cb83-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(kc_wkflow_set))) {</span>
-<span id="cb83-12"><a href="#cb83-12" aria-hidden="true" tabindex="-1"></a>  wflow_id <span class="ot">&lt;-</span> kc_wkflow_set<span class="sc">$</span>wflow_id[i]</span>
-<span id="cb83-13"><a href="#cb83-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;Fitting:&quot;</span>, wflow_id, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb83-14"><a href="#cb83-14" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb83-15"><a href="#cb83-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Extract the workflow</span></span>
-<span id="cb83-16"><a href="#cb83-16" aria-hidden="true" tabindex="-1"></a>  wflow <span class="ot">&lt;-</span> kc_wkflow_set <span class="sc">|&gt;</span> </span>
-<span id="cb83-17"><a href="#cb83-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">extract_workflow</span>(wflow_id)</span>
-<span id="cb83-18"><a href="#cb83-18" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb83-19"><a href="#cb83-19" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Fit to training data</span></span>
-<span id="cb83-20"><a href="#cb83-20" aria-hidden="true" tabindex="-1"></a>  fitted_workflows[[wflow_id]] <span class="ot">&lt;-</span> <span class="fu">fit</span>(wflow, kc_train)</span>
-<span id="cb83-21"><a href="#cb83-21" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Fitting: base_recipe_ols 
-Fitting: base_recipe_lasso 
-Fitting: base_recipe_ridge 
-Fitting: base_recipe_rf </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="co">#fitted wflow summary </span></span>
-<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb85-3"><a href="#cb85-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (name <span class="cf">in</span> <span class="fu">names</span>(fitted_workflows)) {</span>
-<span id="cb85-4"><a href="#cb85-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>, name, <span class="st">&quot;:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb85-5"><a href="#cb85-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(fitted_workflows[[name]])</span>
-<span id="cb85-6"><a href="#cb85-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
- base_recipe_ols :
-══ Workflow [trained] ══════════════════════════════════════════════════════════
-Preprocessor: Recipe
-Model: linear_reg()
-
-── Preprocessor ────────────────────────────────────────────────────────────────
-1 Recipe Step
-
-• step_dummy()
-
-── Model ───────────────────────────────────────────────────────────────────────
-
-Call:
-stats::lm(formula = ..y ~ ., data = data)
-
-Coefficients:
-  (Intercept)    sqft_living       yr_built       bedrooms  waterfront_X1  
-    7.6861795      0.0001958     -0.0011971     -0.0205383      0.2425189  
-
-
- base_recipe_lasso :
-══ Workflow [trained] ══════════════════════════════════════════════════════════
-Preprocessor: Recipe
-Model: linear_reg()
-
-── Preprocessor ────────────────────────────────────────────────────────────────
-1 Recipe Step
-
-• step_dummy()
-
-── Model ───────────────────────────────────────────────────────────────────────
-
-Call:  glmnet::glmnet(x = maybe_matrix(x), y = y, family = &quot;gaussian&quot;,      alpha = ~1) 
-
-   Df  %Dev   Lambda
-1   0  0.00 0.158900
-2   1  8.21 0.144800
-3   1 15.02 0.131900
-4   1 20.68 0.120200
-5   1 25.38 0.109500
-6   1 29.28 0.099800
-7   1 32.52 0.090930
-8   1 35.21 0.082860
-9   1 37.44 0.075500
-10  1 39.29 0.068790
-11  1 40.83 0.062680
-12  1 42.11 0.057110
-13  1 43.17 0.052040
-14  1 44.05 0.047410
-15  1 44.78 0.043200
-16  1 45.39 0.039360
-17  1 45.89 0.035870
-18  1 46.31 0.032680
-19  1 46.65 0.029780
-20  1 46.94 0.027130
-21  2 47.32 0.024720
-22  3 47.96 0.022530
-23  3 48.55 0.020520
-24  3 49.05 0.018700
-25  3 49.46 0.017040
-26  3 49.80 0.015530
-27  3 50.09 0.014150
-28  3 50.32 0.012890
-29  3 50.52 0.011740
-30  3 50.68 0.010700
-31  3 50.82 0.009751
-32  3 50.93 0.008884
-33  4 51.03 0.008095
-34  4 51.19 0.007376
-35  4 51.32 0.006721
-36  4 51.43 0.006124
-37  4 51.52 0.005580
-38  4 51.59 0.005084
-39  4 51.65 0.004632
-40  4 51.70 0.004221
-41  4 51.74 0.003846
-42  4 51.78 0.003504
-43  4 51.81 0.003193
-44  4 51.83 0.002909
-45  4 51.85 0.002651
-46  4 51.87 0.002415
-
-...
-and 19 more lines.
-
- base_recipe_ridge :
-══ Workflow [trained] ══════════════════════════════════════════════════════════
-Preprocessor: Recipe
-Model: linear_reg()
-
-── Preprocessor ────────────────────────────────────────────────────────────────
-1 Recipe Step
-
-• step_dummy()
-
-── Model ───────────────────────────────────────────────────────────────────────
-
-Call:  glmnet::glmnet(x = maybe_matrix(x), y = y, family = &quot;gaussian&quot;,      alpha = ~0) 
-
-    Df  %Dev  Lambda
-1    4  0.00 158.900
-2    4  0.20 144.800
-3    4  0.22 131.900
-4    4  0.24 120.200
-5    4  0.26 109.500
-6    4  0.29  99.800
-7    4  0.32  90.930
-8    4  0.35  82.860
-9    4  0.38  75.500
-10   4  0.42  68.790
-11   4  0.46  62.680
-12   4  0.51  57.110
-13   4  0.55  52.040
-14   4  0.61  47.410
-15   4  0.67  43.200
-16   4  0.73  39.360
-17   4  0.80  35.870
-18   4  0.88  32.680
-19   4  0.96  29.780
-20   4  1.05  27.130
-21   4  1.15  24.720
-22   4  1.26  22.530
-23   4  1.38  20.520
-24   4  1.51  18.700
-25   4  1.66  17.040
-26   4  1.81  15.530
-27   4  1.98  14.150
-28   4  2.17  12.890
-29   4  2.37  11.740
-30   4  2.59  10.700
-31   4  2.83   9.751
-32   4  3.09   8.884
-33   4  3.38   8.095
-34   4  3.68   7.376
-35   4  4.02   6.721
-36   4  4.38   6.124
-37   4  4.77   5.580
-38   4  5.19   5.084
-39   4  5.64   4.632
-40   4  6.13   4.221
-41   4  6.66   3.846
-42   4  7.22   3.504
-43   4  7.82   3.193
-44   4  8.47   2.909
-45   4  9.16   2.651
-46   4  9.89   2.415
-
-...
-and 54 more lines.
-
- base_recipe_rf :
-══ Workflow [trained] ══════════════════════════════════════════════════════════
-Preprocessor: Recipe
-Model: rand_forest()
-
-── Preprocessor ────────────────────────────────────────────────────────────────
-1 Recipe Step
-
-• step_dummy()
-
-── Model ───────────────────────────────────────────────────────────────────────
-Ranger result
-
-Call:
- ranger::ranger(x = maybe_data_frame(x), y = y, num.trees = ~500,      min.node.size = min_rows(~5, x), num.threads = 1, verbose = FALSE,      seed = sample.int(10^5, 1)) 
-
-Type:                             Regression 
-Number of trees:                  500 
-Sample size:                      17289 
-Number of independent variables:  4 
-Mtry:                             2 
-Target node size:                 5 
-Variable importance mode:         none 
-Splitrule:                        variance 
-OOB prediction error (MSE):       0.02328626 
-R squared (OOB):                  0.5541548 </code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="co"># step 6: Evaluate all workflows using RMSE ----</span></span>
-<span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb87-3"><a href="#cb87-3" aria-hidden="true" tabindex="-1"></a><span class="co"># RMS comparison</span></span>
-<span id="cb87-4"><a href="#cb87-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb87-5"><a href="#cb87-5" aria-hidden="true" tabindex="-1"></a><span class="co"># calculate RMSE for each fitted workflow</span></span>
-<span id="cb87-6"><a href="#cb87-6" aria-hidden="true" tabindex="-1"></a>rmse_results <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb87-7"><a href="#cb87-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">workflow =</span> <span class="fu">character</span>(),</span>
-<span id="cb87-8"><a href="#cb87-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">rmse =</span> <span class="fu">numeric</span>()</span>
-<span id="cb87-9"><a href="#cb87-9" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb87-10"><a href="#cb87-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb87-11"><a href="#cb87-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (name <span class="cf">in</span> <span class="fu">names</span>(fitted_workflows)) {</span>
-<span id="cb87-12"><a href="#cb87-12" aria-hidden="true" tabindex="-1"></a>  pred <span class="ot">&lt;-</span> <span class="fu">predict</span>(fitted_workflows[[name]], kc_test)</span>
-<span id="cb87-13"><a href="#cb87-13" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb87-14"><a href="#cb87-14" aria-hidden="true" tabindex="-1"></a>  rmse_val <span class="ot">&lt;-</span> kc_test <span class="sc">|&gt;</span> </span>
-<span id="cb87-15"><a href="#cb87-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(price_log10) <span class="sc">|&gt;</span> </span>
-<span id="cb87-16"><a href="#cb87-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">bind_cols</span>(pred) <span class="sc">|&gt;</span> </span>
-<span id="cb87-17"><a href="#cb87-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rmse</span>(price_log10, .pred) <span class="sc">|&gt;</span> </span>
-<span id="cb87-18"><a href="#cb87-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pull</span>(.estimate)</span>
-<span id="cb87-19"><a href="#cb87-19" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb87-20"><a href="#cb87-20" aria-hidden="true" tabindex="-1"></a>  rmse_results <span class="ot">&lt;-</span> rmse_results <span class="sc">|&gt;</span> </span>
-<span id="cb87-21"><a href="#cb87-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_row</span>(<span class="at">workflow =</span> name, <span class="at">rmse =</span> rmse_val)</span>
-<span id="cb87-22"><a href="#cb87-22" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb87-23"><a href="#cb87-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb87-24"><a href="#cb87-24" aria-hidden="true" tabindex="-1"></a><span class="co"># sort by RMSE (best first)</span></span>
-<span id="cb87-25"><a href="#cb87-25" aria-hidden="true" tabindex="-1"></a>rmse_results <span class="ot">&lt;-</span> rmse_results <span class="sc">|&gt;</span> </span>
-<span id="cb87-26"><a href="#cb87-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(rmse)</span>
-<span id="cb87-27"><a href="#cb87-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb87-28"><a href="#cb87-28" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(rmse_results)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="co"># RMSE results</span></span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>rmse_results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 2
   workflow           rmse
@@ -3920,7 +3183,11 @@ R squared (OOB):                  0.5541548 </code></pre>
 4 base_recipe_lasso 0.161</code></pre>
 </div>
 </div>
-<p><em>Hint: Code should be set up and run in an R script. Include the necessary <strong>display</strong> code to demonstrate you have completed what was asked.</em></p>
+<p>Interpretation:</p>
+<p>The workflowsets package provides an efficient way to manage and compare multiple model-recipe combinations. The workflow set contains 4 workflows, each combining the same base recipe with a different model specification: base_recipe_ols (OLS linear regression), base_recipe_lasso (Lasso regression with penalty = 0.01 and mixture = 1), base_recipe_ridge (Ridge regression with penalty = 0.01 and mixture = 0), and base_recipe_rf (Random forest with trees = 500 and min_n = 5).</p>
+<p>Test Set Results: On the test set, the Random Forest workflow achieved the lowest RMSE at 0.152, followed by OLS and Ridge tied at 0.160, and Lasso slightly behind at 0.161.</p>
+<p>Key Advantages of Using workflowsets:</p>
+<p>The workflowsets package offers several advantages. First, it provides organization by combining all four model specifications with the recipe in a single, organized tibble object, making it easy to track and manage multiple modeling approaches. Second, it offers scalability: if we had multiple recipes with different predictors or transformations, workflow_set() with cross = TRUE would automatically create all recipe-model combinations. Third, it enables efficient fitting through the workflow_map() function, which applies the same fitting procedure to all workflows in a single call rather than writing repetitive code for each model. Fourth, it facilitates easy comparison through built-in functions like collect_metrics(), rank_results(), and autoplot() that make it straightforward to compare model performance and visualize results. Finally, it supports reproducibility by using seeds and a consistent structure, ensuring the entire analysis is reproducible and well-documented. This approach would be especially valuable when comparing many different model types, testing multiple feature engineering strategies, or conducting hyperparameter tuning across multiple models simultaneously.</p>
 </div>
 </div>
 </section>
