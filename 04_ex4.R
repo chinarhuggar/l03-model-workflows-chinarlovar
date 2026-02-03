@@ -7,7 +7,7 @@
 # - Task 4: Calculate percentage of predictions within 25% of actual
 
 # NOTE: This script uses random processes if using random forest
-# Set seed before any random operations
+# set seed before any random operations
 
 ## load packages ---- 
 library(tidyverse)
@@ -31,7 +31,7 @@ load("results/ols_spec.rda")
 
 ##### ex 4 task 1
 
-# Visualization 1: price_log10 vs sqft_lot
+# visualization 1: price_log10 vs sqft_lot
 p1 <- ggplot(kc_train, aes(x = log10(sqft_lot), y = price_log10)) +
   geom_point(alpha = 0.1) +
   geom_smooth(method = "lm", color = "blue") +
@@ -40,7 +40,7 @@ p1 <- ggplot(kc_train, aes(x = log10(sqft_lot), y = price_log10)) +
 print(p1)
 ggsave("results/plots/ex4_sqft_lot_relationship.png", p1, width = 8, height = 6)
 
-# Visualization 2: price_log10 vs lat
+# visualization 2: price_log10 vs lat
 
 p2 <- ggplot(kc_train, aes(x = lat, y = price_log10)) +
   geom_point(alpha = 0.1) +
@@ -65,7 +65,7 @@ kc_rec_new <- recipe(
 
 print(kc_rec_new)
 
-# Check that recipe works by prepping and baking
+# check that recipe works by prepping and baking
 kc_rec_new_prepped <- kc_rec_new |> 
   prep() |> 
   bake(new_data = NULL)
@@ -79,19 +79,19 @@ save(kc_rec_new, file = "results/recipe/kc_rec_new.rda")
 
 # ex 4 task 3
 
-# Create new workflow with OLS and new recipe
+# create new workflow with OLS and new recipe
 ols_wkflow_new <- workflow() |> 
   add_model(ols_spec) |> 
   add_recipe(kc_rec_new)
 
 print(ols_wkflow_new)
 
-# Fit the workflow
+# fit the workflow
 ols_fit_new <- fit(ols_wkflow_new, kc_train)
 
 print(ols_fit_new)
 
-# Make predictions and calculate RMSE
+# make predictions and calculate RMSE
 ols_pred_new <- predict(ols_fit_new, kc_test)
 
 ols_rmse_new <- kc_test |> 
@@ -101,7 +101,7 @@ ols_rmse_new <- kc_test |>
 
 print(ols_rmse_new)
 
-# Load previous RMSE results for comparison
+# load previous RMSE results for comparison
 load("results/all_rmse.rda")
 
 print(all_rmse)
@@ -109,13 +109,13 @@ print(all_rmse)
 print(ols_rmse_new$.estimate)
 
 
-# Save new results
+# save new results
 save(ols_fit_new, file = "results/fitted_models/ols_fit_new.rda")
 save(ols_wkflow_new, file = "results/workflow/ols_wkflow_new.rda")
 
 # ex 4 task 4
 
-# Create predictions dataset
+# create predictions dataset
 predictions_df <- kc_test |> 
   select(price, price_log10) |> 
   bind_cols(ols_pred_new) |> 
@@ -130,7 +130,7 @@ predictions_df <- kc_test |>
     within_25pct = pct_error <= 25
   )
 
-# Calculate proportion within 25%
+# calculate proportion within 25%
 within_25_summary <- predictions_df |> 
   summarize(
     n_total = n(),
@@ -139,7 +139,6 @@ within_25_summary <- predictions_df |>
     percentage_within_25 = mean(within_25pct) * 100
   )
 
-cat("\n--- Summary Statistics ---\n")
 print(within_25_summary)
 
 save(predictions_df, file = "results/predictions_df.rda")

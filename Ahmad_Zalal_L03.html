@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Zalal Ahmad">
-<meta name="dcterms.date" content="2026-02-02">
+<meta name="dcterms.date" content="2026-02-03">
 
 <title>L03 Zalal Ahmad</title>
 <style>
@@ -2397,7 +2397,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">February 2, 2026</p>
+      <p class="date">February 3, 2026</p>
     </div>
   </div>
   
@@ -3380,7 +3380,7 @@ R squared (OOB):                  0.5538614 </code></pre>
 <span id="cb63-11"><a href="#cb63-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb63-12"><a href="#cb63-12" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(kc_rec_new)</span>
 <span id="cb63-13"><a href="#cb63-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb63-14"><a href="#cb63-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Check that recipe works by prepping and baking</span></span>
+<span id="cb63-14"><a href="#cb63-14" aria-hidden="true" tabindex="-1"></a><span class="co"># check that recipe works by prepping and baking</span></span>
 <span id="cb63-15"><a href="#cb63-15" aria-hidden="true" tabindex="-1"></a>kc_rec_new_prepped <span class="ot">&lt;-</span> kc_rec_new <span class="sc">|&gt;</span> </span>
 <span id="cb63-16"><a href="#cb63-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">prep</span>() <span class="sc">|&gt;</span> </span>
 <span id="cb63-17"><a href="#cb63-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bake</span>(<span class="at">new_data =</span> <span class="cn">NULL</span>)</span>
@@ -3426,7 +3426,7 @@ R squared (OOB):                  0.5538614 </code></pre>
 <p>The new recipe makes a significant difference! The RMSE decreased from 0.160 (original OLS) to 0.129 (new OLS with expanded recipe), a reduction of approximately 19%. Remarkably, the new OLS model with the expanded recipe now outperforms the Random Forest model from Exercise 3 (0.129 vs 0.152). This demonstrates that thoughtful feature engineering can be more impactful than choosing a more complex algorithm. The improvement comes from several factors:</p>
 <p>Adding latitude (lat) — This captures geographic price variation across King County. The polynomial transformation allows the model to capture the non-linear relationship where prices are highest in certain areas (likely near Seattle/Bellevue) and taper off at the edges of the county. Adding lot size (sqft_lot) — This provides additional property information. The log transformation handles the extreme skewness in lot sizes, allowing the model to better utilize this predictor. Adding month (date_month) — This captures seasonal variation in home prices. The coefficients show prices tend to be highest in spring months (March, April) and lowest in winter months (November, December). Appropriate transformations — The log transformation for sqft_lot and polynomial transformation for lat linearize relationships that would otherwise be poorly captured by a linear model.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create new workflow with OLS and new recipe </span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="co"># create new workflow with OLS and new recipe </span></span>
 <span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>ols_wkflow_new <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span> </span>
 <span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_model</span>(ols_spec) <span class="sc">|&gt;</span> </span>
@@ -3451,7 +3451,7 @@ Linear Regression Model Specification (regression)
 
 Computational engine: lm </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit the workflow</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co"># fit the workflow</span></span>
 <span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>ols_fit_new <span class="ot">&lt;-</span> <span class="fu">fit</span>(ols_wkflow_new, kc_train)</span>
 <span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -3484,7 +3484,7 @@ date_monthMay  date_monthJun  date_monthJul  date_monthAug  date_monthSep
 date_monthOct  date_monthNov  date_monthDec  
     0.0054978      0.0014088      0.0011224  </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Make predictions and calculate RMSE</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="co"># make predictions and calculate RMSE</span></span>
 <span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>ols_pred_new <span class="ot">&lt;-</span> <span class="fu">predict</span>(ols_fit_new, kc_test)</span>
 <span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -3544,22 +3544,22 @@ date_monthOct  date_monthNov  date_monthDec
 <p>Housing prices are inherently difficult to predict — Many factors that affect home prices are not captured in our model, such as interior condition, recent renovations, view quality, neighborhood desirability, school district ratings, proximity to amenities, and unique features of individual homes. We’re using a relatively simple model — With only 6 predictors (waterfront, sqft_living, sqft_lot, bedrooms, lat, and month), we’re capturing the major drivers of home prices but missing many nuances. A more comprehensive model with additional features would likely perform better. The 25% threshold is fairly tight for real estate — A $500,000 home would need to be predicted between $375,000 and $625,000 to be considered “within 25%.” Given the many unobserved factors that influence home prices, having about two-thirds of predictions fall within this range is reasonable. Comparison to expectations — In practice, professional home appraisals typically aim for accuracy within 5-10% of sale price. Our model achieving 65% of predictions within 25% suggests it captures the broad patterns but lacks the precision needed for formal valuations. The remaining 35% — The homes where predictions fall outside the 25% range are likely those with unusual characteristics (very high-end properties, unique locations, or homes with features not captured by our predictors).</p>
 <p>Overall, this model would be useful for rough estimates or initial screening of home values, but would need additional features and refinement for more precise applications like appraisals or setting listing prices.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create predictions dataset</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="co"># create predictions dataset</span></span>
 <span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>predictions_df <span class="ot">&lt;-</span> kc_test <span class="sc">|&gt;</span> </span>
 <span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(price, price_log10) <span class="sc">|&gt;</span> </span>
 <span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_cols</span>(ols_pred_new) <span class="sc">|&gt;</span> </span>
 <span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb79-6"><a href="#cb79-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Convert predictions back to original price scale</span></span>
+<span id="cb79-6"><a href="#cb79-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># convert predictions back to original price scale</span></span>
 <span id="cb79-7"><a href="#cb79-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">pred_price =</span> <span class="dv">10</span><span class="sc">^</span>.pred,</span>
-<span id="cb79-8"><a href="#cb79-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calculate the ratio of predicted to actual</span></span>
+<span id="cb79-8"><a href="#cb79-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># calculate the ratio of predicted to actual</span></span>
 <span id="cb79-9"><a href="#cb79-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">ratio =</span> pred_price <span class="sc">/</span> price,</span>
-<span id="cb79-10"><a href="#cb79-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calculate absolute percentage error</span></span>
+<span id="cb79-10"><a href="#cb79-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># calculate absolute percentage error</span></span>
 <span id="cb79-11"><a href="#cb79-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">pct_error =</span> <span class="fu">abs</span>((pred_price <span class="sc">-</span> price) <span class="sc">/</span> price) <span class="sc">*</span> <span class="dv">100</span>,</span>
-<span id="cb79-12"><a href="#cb79-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Check if within 25%</span></span>
+<span id="cb79-12"><a href="#cb79-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># check if within 25%</span></span>
 <span id="cb79-13"><a href="#cb79-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">within_25pct =</span> pct_error <span class="sc">&lt;=</span> <span class="dv">25</span></span>
 <span id="cb79-14"><a href="#cb79-14" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb79-15"><a href="#cb79-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb79-16"><a href="#cb79-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate proportion within 25%</span></span>
+<span id="cb79-16"><a href="#cb79-16" aria-hidden="true" tabindex="-1"></a><span class="co"># calculate proportion within 25%</span></span>
 <span id="cb79-17"><a href="#cb79-17" aria-hidden="true" tabindex="-1"></a>within_25_summary <span class="ot">&lt;-</span> predictions_df <span class="sc">|&gt;</span> </span>
 <span id="cb79-18"><a href="#cb79-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
 <span id="cb79-19"><a href="#cb79-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_total =</span> <span class="fu">n</span>(),</span>
@@ -3674,10 +3674,10 @@ Important
 <span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a><span class="co"># We can fit each workflow individually using workflow_map()</span></span>
 <span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a><span class="co"># For simple fitting without resampling, we extract and fit each workflow</span></span>
 <span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Set seed for reproducibility (random forest)</span></span>
+<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a><span class="co"># set seed for reproducibility (random forest)</span></span>
 <span id="cb83-6"><a href="#cb83-6" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">5677</span>)</span>
 <span id="cb83-7"><a href="#cb83-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb83-8"><a href="#cb83-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract and fit each workflow</span></span>
+<span id="cb83-8"><a href="#cb83-8" aria-hidden="true" tabindex="-1"></a><span class="co"># extract and fit each workflow</span></span>
 <span id="cb83-9"><a href="#cb83-9" aria-hidden="true" tabindex="-1"></a>fitted_workflows <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
 <span id="cb83-10"><a href="#cb83-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb83-11"><a href="#cb83-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(kc_wkflow_set))) {</span>
@@ -3882,11 +3882,11 @@ Splitrule:                        variance
 OOB prediction error (MSE):       0.02328626 
 R squared (OOB):                  0.5541548 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 6: Evaluate all workflows using RMSE ----</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="co"># step 6: Evaluate all workflows using RMSE ----</span></span>
 <span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb87-3"><a href="#cb87-3" aria-hidden="true" tabindex="-1"></a><span class="co"># RMS comparison</span></span>
 <span id="cb87-4"><a href="#cb87-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb87-5"><a href="#cb87-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate RMSE for each fitted workflow</span></span>
+<span id="cb87-5"><a href="#cb87-5" aria-hidden="true" tabindex="-1"></a><span class="co"># calculate RMSE for each fitted workflow</span></span>
 <span id="cb87-6"><a href="#cb87-6" aria-hidden="true" tabindex="-1"></a>rmse_results <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
 <span id="cb87-7"><a href="#cb87-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">workflow =</span> <span class="fu">character</span>(),</span>
 <span id="cb87-8"><a href="#cb87-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">rmse =</span> <span class="fu">numeric</span>()</span>
@@ -3905,7 +3905,7 @@ R squared (OOB):                  0.5541548 </code></pre>
 <span id="cb87-21"><a href="#cb87-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_row</span>(<span class="at">workflow =</span> name, <span class="at">rmse =</span> rmse_val)</span>
 <span id="cb87-22"><a href="#cb87-22" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb87-23"><a href="#cb87-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb87-24"><a href="#cb87-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Sort by RMSE (best first)</span></span>
+<span id="cb87-24"><a href="#cb87-24" aria-hidden="true" tabindex="-1"></a><span class="co"># sort by RMSE (best first)</span></span>
 <span id="cb87-25"><a href="#cb87-25" aria-hidden="true" tabindex="-1"></a>rmse_results <span class="ot">&lt;-</span> rmse_results <span class="sc">|&gt;</span> </span>
 <span id="cb87-26"><a href="#cb87-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(rmse)</span>
 <span id="cb87-27"><a href="#cb87-27" aria-hidden="true" tabindex="-1"></a></span>

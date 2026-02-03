@@ -558,7 +558,7 @@ kc_rec_new <- recipe(
 
 print(kc_rec_new)
 
-# Check that recipe works by prepping and baking
+# check that recipe works by prepping and baking
 kc_rec_new_prepped <- kc_rec_new |> 
   prep() |> 
   bake(new_data = NULL)
@@ -594,7 +594,7 @@ Adding month (date_month) — This captures seasonal variation in home prices. T
 Appropriate transformations — The log transformation for sqft_lot and polynomial transformation for lat linearize relationships that would otherwise be poorly captured by a linear model.
 
 ```{r}
-# Create new workflow with OLS and new recipe 
+# create new workflow with OLS and new recipe 
 
 ols_wkflow_new <- workflow() |> 
   add_model(ols_spec) |> 
@@ -602,13 +602,13 @@ ols_wkflow_new <- workflow() |>
 
 print(ols_wkflow_new) 
 
-# Fit the workflow
+# fit the workflow
 
 ols_fit_new <- fit(ols_wkflow_new, kc_train)
 
 print(ols_fit_new) 
 
-# Make predictions and calculate RMSE
+# make predictions and calculate RMSE
 
 ols_pred_new <- predict(ols_fit_new, kc_test)
 
@@ -657,22 +657,22 @@ The remaining 35% — The homes where predictions fall outside the 25% range are
 Overall, this model would be useful for rough estimates or initial screening of home values, but would need additional features and refinement for more precise applications like appraisals or setting listing prices.
 
 ```{r}
-# Create predictions dataset
+# create predictions dataset
 predictions_df <- kc_test |> 
   select(price, price_log10) |> 
   bind_cols(ols_pred_new) |> 
   mutate(
-    # Convert predictions back to original price scale
+    # convert predictions back to original price scale
     pred_price = 10^.pred,
-    # Calculate the ratio of predicted to actual
+    # calculate the ratio of predicted to actual
     ratio = pred_price / price,
-    # Calculate absolute percentage error
+    # calculate absolute percentage error
     pct_error = abs((pred_price - price) / price) * 100,
-    # Check if within 25%
+    # check if within 25%
     within_25pct = pct_error <= 25
   )
 
-# Calculate proportion within 25%
+# calculate proportion within 25%
 within_25_summary <- predictions_df |> 
   summarize(
     n_total = n(),
@@ -770,10 +770,10 @@ print(kc_wkflow_set)
 # We can fit each workflow individually using workflow_map()
 # For simple fitting without resampling, we extract and fit each workflow
 
-# Set seed for reproducibility (random forest)
+# set seed for reproducibility (random forest)
 set.seed(5677)
 
-# Extract and fit each workflow
+# extract and fit each workflow
 fitted_workflows <- list()
 
 for (i in seq_len(nrow(kc_wkflow_set))) {
@@ -795,11 +795,11 @@ for (name in names(fitted_workflows)) {
   print(fitted_workflows[[name]])
 }
 
-# Step 6: Evaluate all workflows using RMSE ----
+# step 6: Evaluate all workflows using RMSE ----
 
 # RMS comparison
 
-# Calculate RMSE for each fitted workflow
+# calculate RMSE for each fitted workflow
 rmse_results <- tibble(
   workflow = character(),
   rmse = numeric()
@@ -818,7 +818,7 @@ for (name in names(fitted_workflows)) {
     add_row(workflow = name, rmse = rmse_val)
 }
 
-# Sort by RMSE (best first)
+# sort by RMSE (best first)
 rmse_results <- rmse_results |> 
   arrange(rmse)
 

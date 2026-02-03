@@ -77,13 +77,13 @@ print(kc_wkflow_set)
 
 
 # Step 5: Fit all workflows in the set ----
-# We can fit each workflow individually using workflow_map()
+# we can fit each workflow individually using workflow_map()
 # For simple fitting without resampling, we extract and fit each workflow
 
-# Set seed for reproducibility (random forest)
+# set seed for reproducibility (random forest)
 set.seed(5677)
 
-# Extract and fit each workflow
+# extract and fit each workflow
 fitted_workflows <- list()
 
 for (i in seq_len(nrow(kc_wkflow_set))) {
@@ -109,7 +109,7 @@ for (name in names(fitted_workflows)) {
 
 # RMS comparison
 
-# Calculate RMSE for each fitted workflow
+# calculate RMSE for each fitted workflow
 rmse_results <- tibble(
   workflow = character(),
   rmse = numeric()
@@ -128,13 +128,13 @@ for (name in names(fitted_workflows)) {
     add_row(workflow = name, rmse = rmse_val)
 }
 
-# Sort by RMSE (best first)
+# sort by RMSE (best first)
 rmse_results <- rmse_results |> 
   arrange(rmse)
 
 print(rmse_results)
 
-# Save results
+# save results
 save(kc_wkflow_set, file = "results/workflow/kc_wkflow_set.rda")
 save(kc_wkflow_set_results, file = "results/workflow/kc_wkflow_set_results.rda")
 save(fitted_workflows, file = "results/fitted_models/wkflow_set_fitted.rda")
